@@ -1,0 +1,855 @@
+{
+ "rakamlar": {
+  "siparis": {
+   "deger": 39469.0,
+   "birim": "adet",
+   "tur": "real",
+   "dosya": "kilitli-amac.parquet",
+   "goster": {
+    "en": "39,469",
+    "tr": "39.469"
+   },
+   "olcu": {
+    "en": "Supermarket orders compared with the calculated need, July to September 2019",
+    "tr": "Hesaplanan ihtiyaçla karşılaştırılan süpermarket siparişi, Temmuz–Eylül 2019"
+   }
+  },
+  "artis": {
+   "deger": 5148.0,
+   "birim": "adet",
+   "tur": "calculated",
+   "dosya": "kilitli-amac.parquet",
+   "goster": {
+    "en": "5,148",
+    "tr": "5.148"
+   },
+   "olcu": {
+    "en": "Orders above what sales, stock on hand and delivery time called for",
+    "tr": "Satışın, eldeki stoğun ve teslim süresinin gerektirdiğinden fazla olan sipariş"
+   }
+  },
+  "artis_pay": {
+   "deger": 13.0431,
+   "birim": "yuzde",
+   "tur": "calculated",
+   "dosya": "kilitli-amac.parquet",
+   "goster": {
+    "en": "13.0%",
+    "tr": "%13,0"
+   },
+   "olcu": {
+    "en": "Share of the checked orders that were above the need",
+    "tr": "İncelenen siparişler içinde ihtiyacın üstünde olanların payı"
+   }
+  },
+  "izlenen": {
+   "deger": 3209.0,
+   "birim": "adet",
+   "tur": "calculated",
+   "dosya": "yan_yana.py + kilitli-neden.parquet",
+   "goster": {
+    "en": "3,209",
+    "tr": "3.209"
+   },
+   "olcu": {
+    "en": "Increases that could be followed for 28 days after delivery",
+    "tr": "Teslimden sonra 28 gün izlenebilen artış"
+   }
+  },
+  "fazla_adet": {
+   "deger": 174878.0,
+   "birim": "adet",
+   "tur": "calculated",
+   "dosya": "yan_yana.py + kilitli-neden.parquet",
+   "goster": {
+    "en": "174,878",
+    "tr": "174.878"
+   },
+   "olcu": {
+    "en": "Extra units in those increases",
+    "tr": "Bu artışlardaki fazla adet"
+   }
+  },
+  "pay28": {
+   "deger": 67.1836,
+   "birim": "yuzde",
+   "tur": "calculated",
+   "dosya": "yan_yana.py + kilitli-neden.parquet",
+   "goster": {
+    "en": "67.1%",
+    "tr": "%67,1"
+   },
+   "olcu": {
+    "en": "Share of the extra units still not needed 28 days after delivery",
+    "tr": "Teslimden 28 gün sonra hâlâ ihtiyaç duyulmamış fazla adedin payı"
+   }
+  },
+  "stok_gun": {
+   "deger": 16.0,
+   "birim": "adet",
+   "tur": "calculated",
+   "dosya": "kilitli-neden.parquet",
+   "goster": {
+    "en": "16",
+    "tr": "16"
+   },
+   "olcu": {
+    "en": "Days of stock on hand when more was ordered, median of the measured increases",
+    "tr": "Yeni sipariş verilirken elde kaç günlük stok vardı, ölçülen artışların ortancası"
+   }
+  },
+  "gerek_gun": {
+   "deger": 6.0,
+   "birim": "adet",
+   "tur": "calculated",
+   "dosya": "kilitli-neden.parquet",
+   "goster": {
+    "en": "6",
+    "tr": "6"
+   },
+   "olcu": {
+    "en": "Days the stock had to cover: delivery time plus order cycle, median",
+    "tr": "Stoğun kaç gün yetmesi gerekiyordu: teslim süresi artı sipariş aralığı, ortanca"
+   }
+  },
+  "olculen": {
+   "deger": 3979.0,
+   "birim": "adet",
+   "tur": "calculated",
+   "dosya": "kilitli-neden.parquet",
+   "goster": {
+    "en": "3,979",
+    "tr": "3.979"
+   },
+   "olcu": {
+    "en": "Increases with complete delivery and stock records, followed for two order cycles",
+    "tr": "Teslim ve stok kaydı tam olan, iki sipariş dönemi boyunca izlenen artış"
+   }
+  },
+  "kazanan": {
+   "deger": 424.0,
+   "birim": "adet",
+   "tur": "calculated",
+   "dosya": "kilitli-neden.parquet",
+   "goster": {
+    "en": "424",
+    "tr": "424"
+   },
+   "olcu": {
+    "en": "Measured increases that earned more than they cost, at the price before the order",
+    "tr": "Sipariş öncesi fiyatla, maliyetinden fazla kazandıran ölçülmüş artış"
+   }
+  },
+  "kazanan_gercek": {
+   "deger": 241.0,
+   "birim": "adet",
+   "tur": "calculated",
+   "dosya": "kilitli-neden.parquet",
+   "goster": {
+    "en": "241",
+    "tr": "241"
+   },
+   "olcu": {
+    "en": "Measured increases that earned more than they cost, at the price customers paid",
+    "tr": "Müşterinin ödediği fiyatla, maliyetinden fazla kazandıran ölçülmüş artış"
+   }
+  },
+  "tekrar_olculen": {
+   "deger": 354.0,
+   "birim": "adet",
+   "tur": "calculated",
+   "dosya": "kilitli-amac.parquet + kilitli-neden.parquet",
+   "goster": {
+    "en": "354",
+    "tr": "354"
+   },
+   "olcu": {
+    "en": "Measured increases where the usual quantity was ordered again",
+    "tr": "Her zamanki miktarın yeniden sipariş edildiği ölçülmüş artış"
+   }
+  },
+  "tekrar_kazanan": {
+   "deger": 5.0,
+   "birim": "adet",
+   "tur": "calculated",
+   "dosya": "kilitli-amac.parquet + kilitli-neden.parquet",
+   "goster": {
+    "en": "5",
+    "tr": "5"
+   },
+   "olcu": {
+    "en": "Of those, increases that earned more than they cost, at the price before the order",
+    "tr": "Bunlardan sipariş öncesi fiyatla maliyetinden fazla kazandıran"
+   }
+  },
+  "azaltma": {
+   "deger": 1340.0,
+   "birim": "adet",
+   "tur": "calculated",
+   "dosya": "kilitli-sapma-d.parquet",
+   "goster": {
+    "en": "1,340",
+    "tr": "1.340"
+   },
+   "olcu": {
+    "en": "Orders below the calculated need",
+    "tr": "Hesaplanan ihtiyacın altında kalan sipariş"
+   }
+  },
+  "azaltma_olculen": {
+   "deger": 562.0,
+   "birim": "adet",
+   "tur": "calculated",
+   "dosya": "kilitli-sapma-d.parquet",
+   "goster": {
+    "en": "562",
+    "tr": "562"
+   },
+   "olcu": {
+    "en": "Of those, cuts that could be measured",
+    "tr": "Bunlardan ölçülebilen azaltma"
+   }
+  },
+  "azaltma_iyi": {
+   "deger": 531.0,
+   "birim": "adet",
+   "tur": "calculated",
+   "dosya": "kilitli-sapma-d.parquet",
+   "goster": {
+    "en": "531",
+    "tr": "531"
+   },
+   "olcu": {
+    "en": "Measured cuts that lost the store no money",
+    "tr": "Mağazaya para kaybettirmeyen ölçülmüş azaltma"
+   }
+  },
+  "ilk10": {
+   "deger": 50.9747,
+   "birim": "yuzde",
+   "tur": "calculated",
+   "dosya": "kilitli-neden.parquet",
+   "goster": {
+    "en": "50.9%",
+    "tr": "%50,9"
+   },
+   "olcu": {
+    "en": "Share of the profit from increases that paid off that came from 10 products",
+    "tr": "Kazandıran artışların kârında 10 ürünün payı"
+   }
+  },
+  "para_once_alt": {
+   "deger": -4772.3105,
+   "birim": "tutar",
+   "tur": "calculated",
+   "dosya": "kilitli-neden.parquet",
+   "goster": {
+    "en": "−4,772",
+    "tr": "−4.772"
+   },
+   "olcu": {
+    "en": "Combined result of the measured increases at the price before the order, low end, local currency",
+    "tr": "Ölçülen artışların toplam sonucu, sipariş öncesi fiyatla, alt uç, yerel para birimi"
+   }
+  },
+  "para_once_ust": {
+   "deger": 23761.5139,
+   "birim": "tutar",
+   "tur": "calculated",
+   "dosya": "kilitli-neden.parquet",
+   "goster": {
+    "en": "+23,761",
+    "tr": "+23.761"
+   },
+   "olcu": {
+    "en": "The same, high end",
+    "tr": "Aynı sonuç, üst uç"
+   }
+  },
+  "para_gercek_alt": {
+   "deger": -24842.0465,
+   "birim": "tutar",
+   "tur": "calculated",
+   "dosya": "kilitli-neden.parquet",
+   "goster": {
+    "en": "−24,842",
+    "tr": "−24.842"
+   },
+   "olcu": {
+    "en": "Combined result at the price customers paid, low end",
+    "tr": "Müşterinin ödediği fiyatla toplam sonuç, alt uç"
+   }
+  },
+  "para_gercek_ust": {
+   "deger": -16377.9582,
+   "birim": "tutar",
+   "tur": "calculated",
+   "dosya": "kilitli-neden.parquet",
+   "goster": {
+    "en": "−16,378",
+    "tr": "−16.378"
+   },
+   "olcu": {
+    "en": "The same, high end",
+    "tr": "Aynı sonuç, üst uç"
+   }
+  },
+  "para_maliyet_alt": {
+   "deger": -10337.1911,
+   "birim": "tutar",
+   "tur": "assumed",
+   "dosya": "kilitli-neden.parquet",
+   "goster": {
+    "en": "−10,337",
+    "tr": "−10.337"
+   },
+   "olcu": {
+    "en": "Combined result at the price customers paid if real costs are 10.7% below the record, low end",
+    "tr": "Asıl maliyet kayıttakinden %10,7 düşükse, müşterinin ödediği fiyatla toplam sonuç, alt uç"
+   }
+  },
+  "para_maliyet_ust": {
+   "deger": 9067.9962,
+   "birim": "tutar",
+   "tur": "assumed",
+   "dosya": "kilitli-neden.parquet",
+   "goster": {
+    "en": "+9,067",
+    "tr": "+9.067"
+   },
+   "olcu": {
+    "en": "The same, high end",
+    "tr": "Aynı sonuç, üst uç"
+   }
+  },
+  "kar": {
+   "deger": 1924.2452,
+   "birim": "tutar",
+   "tur": "simulated",
+   "dosya": "roi-sinama.parquet",
+   "goster": {
+    "en": "+1,924",
+    "tr": "+1.924"
+   },
+   "olcu": {
+    "en": "Profit gain from cutting oversized orders back, three months, at the price customers paid and the recorded cost, local currency",
+    "tr": "Aşırı büyük siparişleri kesmenin üç aylık kâr artışı, müşterinin ödediği fiyat ve kayıtlı maliyetle, yerel para birimi"
+   }
+  },
+  "kar_alt": {
+   "deger": 188.2964,
+   "birim": "tutar",
+   "tur": "simulated",
+   "dosya": "roi-sinama.parquet",
+   "goster": {
+    "en": "+188",
+    "tr": "+188"
+   },
+   "olcu": {
+    "en": "The same gain, low end of the 95% range",
+    "tr": "Aynı artış, %95 aralığın alt ucu"
+   }
+  },
+  "kar_ust": {
+   "deger": 3683.62,
+   "birim": "tutar",
+   "tur": "simulated",
+   "dosya": "roi-sinama.parquet",
+   "goster": {
+    "en": "+3,683",
+    "tr": "+3.683"
+   },
+   "olcu": {
+    "en": "The same gain, high end of the 95% range",
+    "tr": "Aynı artış, %95 aralığın üst ucu"
+   }
+  },
+  "kar_m": {
+   "deger": -2538.7385,
+   "birim": "tutar",
+   "tur": "simulated",
+   "dosya": "roi-sinama.parquet",
+   "goster": {
+    "en": "−2,539",
+    "tr": "−2.539"
+   },
+   "olcu": {
+    "en": "The same cuts if real costs are 10.7% below the record",
+    "tr": "Asıl maliyet kayıttakinden %10,7 düşükse aynı kesmenin sonucu"
+   }
+  },
+  "kar_m_alt": {
+   "deger": -5412.723,
+   "birim": "tutar",
+   "tur": "simulated",
+   "dosya": "roi-sinama.parquet",
+   "goster": {
+    "en": "−5,413",
+    "tr": "−5.413"
+   },
+   "olcu": {
+    "en": "The same, low end of the 95% range",
+    "tr": "Aynı sonuç, %95 aralığın alt ucu"
+   }
+  },
+  "kar_m_ust": {
+   "deger": -183.0729,
+   "birim": "tutar",
+   "tur": "simulated",
+   "dosya": "roi-sinama.parquet",
+   "goster": {
+    "en": "−183",
+    "tr": "−183"
+   },
+   "olcu": {
+    "en": "The same, high end of the 95% range",
+    "tr": "Aynı sonuç, %95 aralığın üst ucu"
+   }
+  },
+  "stok_azalma": {
+   "deger": 3.4918,
+   "birim": "yuzde",
+   "tur": "simulated",
+   "dosya": "roi-sinama.parquet",
+   "goster": {
+    "en": "3.4%",
+    "tr": "%3,4"
+   },
+   "olcu": {
+    "en": "Drop in average stock value on the tested products after the cuts",
+    "tr": "Kesmeden sonra denenen ürünlerde ortalama stok değerindeki düşüş"
+   }
+  },
+  "stok_azalma_tutar": {
+   "deger": 69836.5354,
+   "birim": "adet",
+   "tur": "simulated",
+   "dosya": "roi-sinama.parquet",
+   "goster": {
+    "en": "69,836",
+    "tr": "69.836"
+   },
+   "olcu": {
+    "en": "The same drop as an amount, local currency",
+    "tr": "Aynı düşüşün tutarı, yerel para birimi"
+   }
+  },
+  "kar_oran": {
+   "deger": 0.2039,
+   "birim": "yuzde",
+   "tur": "simulated",
+   "dosya": "roi-sinama.parquet",
+   "goster": {
+    "en": "0.2%",
+    "tr": "%0,2"
+   },
+   "olcu": {
+    "en": "The profit gain as a share of these products' profit, at the cost on file",
+    "tr": "Kâr artışının bu ürünlerin kârındaki payı, kayıttaki maliyetle"
+   }
+  },
+  "kar_m_oran": {
+   "deger": 0.1304,
+   "birim": "yuzde",
+   "tur": "simulated",
+   "dosya": "roi-sinama.parquet",
+   "goster": {
+    "en": "0.1%",
+    "tr": "%0,1"
+   },
+   "olcu": {
+    "en": "The profit drop as a share of these products' profit, if real costs are 10.7% below the record",
+    "tr": "Asıl maliyet kayıttakinden %10,7 düşükse kâr düşüşünün bu ürünlerin kârındaki payı"
+   }
+  },
+  "kesilen_siparis": {
+   "deger": 518.0,
+   "birim": "adet",
+   "tur": "simulated",
+   "dosya": "roi-sinama.parquet",
+   "goster": {
+    "en": "518",
+    "tr": "518"
+   },
+   "olcu": {
+    "en": "Orders the rule cut back",
+    "tr": "Kuralın kestiği sipariş"
+   }
+  },
+  "deneme_siparis": {
+   "deger": 28030.0,
+   "birim": "adet",
+   "tur": "real",
+   "dosya": "kilitli-sinav.txt",
+   "goster": {
+    "en": "28,030",
+    "tr": "28.030"
+   },
+   "olcu": {
+    "en": "Order lines of the tested products, July to September 2019",
+    "tr": "Denenen ürünlerin sipariş satırı, Temmuz–Eylül 2019"
+   }
+  },
+  "deneme_urun": {
+   "deger": 5317.0,
+   "birim": "adet",
+   "tur": "real",
+   "dosya": "kilitli-sinav.txt",
+   "goster": {
+    "en": "5,317",
+    "tr": "5.317"
+   },
+   "olcu": {
+    "en": "Products the rule was tested on: regular sellers with complete records in all three months",
+    "tr": "Kuralın denendiği ürün: düzenli satan ve üç ayda da kaydı tam olanlar"
+   }
+  },
+  "teslim": {
+   "deger": 64276.0,
+   "birim": "adet",
+   "tur": "real",
+   "dosya": "kilitli-A1.parquet",
+   "goster": {
+    "en": "64,276",
+    "tr": "64.276"
+   },
+   "olcu": {
+    "en": "Deliveries with a lead time on file, July to October 2019",
+    "tr": "Teslim süresi kayıtlı olan teslimat, Temmuz–Ekim 2019"
+   }
+  },
+  "gec": {
+   "deger": 13166.0,
+   "birim": "adet",
+   "tur": "real",
+   "dosya": "kilitli-A1.parquet",
+   "goster": {
+    "en": "13,166",
+    "tr": "13.166"
+   },
+   "olcu": {
+    "en": "Of those, deliveries that came later than the lead time on file",
+    "tr": "Bunlardan kayıtlı süreden geç gelen"
+   }
+  },
+  "gec_pay": {
+   "deger": 20.4835,
+   "birim": "yuzde",
+   "tur": "real",
+   "dosya": "kilitli-A1.parquet",
+   "goster": {
+    "en": "20.4%",
+    "tr": "%20,4"
+   },
+   "olcu": {
+    "en": "Share of late deliveries",
+    "tr": "Geç gelen teslimatın payı"
+   }
+  },
+  "tum_teslim": {
+   "deger": 77096.0,
+   "birim": "adet",
+   "tur": "real",
+   "dosya": "kilitli-A1.parquet",
+   "goster": {
+    "en": "77,096",
+    "tr": "77.096"
+   },
+   "olcu": {
+    "en": "All orders in the lead time check, July to October 2019",
+    "tr": "Teslim süresi denetimindeki bütün siparişler, Temmuz–Ekim 2019"
+   }
+  },
+  "bos": {
+   "deger": 12820.0,
+   "birim": "adet",
+   "tur": "real",
+   "dosya": "kilitli-A1.parquet",
+   "goster": {
+    "en": "12,820",
+    "tr": "12.820"
+   },
+   "olcu": {
+    "en": "Of those, orders with no lead time on file",
+    "tr": "Bunlardan teslim süresi kaydı olmayan"
+   }
+  },
+  "bos_pay": {
+   "deger": 16.6286,
+   "birim": "yuzde",
+   "tur": "real",
+   "dosya": "kilitli-A1.parquet",
+   "goster": {
+    "en": "16.6%",
+    "tr": "%16,6"
+   },
+   "olcu": {
+    "en": "Share of orders with no lead time on file",
+    "tr": "Teslim süresi kaydı olmayan siparişin payı"
+   }
+  },
+  "verilmeyen": {
+   "deger": 1329.0,
+   "birim": "adet",
+   "tur": "calculated",
+   "dosya": "kilitli-amac-A4.parquet",
+   "goster": {
+    "en": "1,329",
+    "tr": "1.329"
+   },
+   "olcu": {
+    "en": "Orders that looked due and were never placed",
+    "tr": "Zamanı gelmiş görünen ama verilmemiş sipariş"
+   }
+  },
+  "hayalet": {
+   "deger": 255.0,
+   "birim": "adet",
+   "tur": "calculated",
+   "dosya": "kilitli-amac-A4.parquet",
+   "goster": {
+    "en": "255",
+    "tr": "255"
+   },
+   "olcu": {
+    "en": "Of those, orders hidden by stock listed as on the way that never came",
+    "tr": "Bunlardan hiç gelmeyen yoldaki mal kaydı yüzünden gizli kalan"
+   }
+  },
+  "olu_alt": {
+   "deger": 14.1549,
+   "birim": "yuzde",
+   "tur": "calculated",
+   "dosya": "kilitli-A13.parquet",
+   "goster": {
+    "en": "14.1%",
+    "tr": "%14,1"
+   },
+   "olcu": {
+    "en": "Lowest monthly share of stock value in products with no sale in 90 days, July to October 2019",
+    "tr": "90 gündür satmayan ürünlerin stok değerindeki payı, dört ayın en düşüğü, Temmuz–Ekim 2019"
+   }
+  },
+  "olu_ust": {
+   "deger": 15.5907,
+   "birim": "yuzde",
+   "tur": "calculated",
+   "dosya": "kilitli-A13.parquet",
+   "goster": {
+    "en": "15.5%",
+    "tr": "%15,5"
+   },
+   "olcu": {
+    "en": "Highest monthly share, same check",
+    "tr": "Aynı denetim, dört ayın en yükseği"
+   }
+  },
+  "urun": {
+   "deger": 28757.0,
+   "birim": "adet",
+   "tur": "real",
+   "dosya": "urun.parquet",
+   "goster": {
+    "en": "28,757",
+    "tr": "28.757"
+   },
+   "olcu": {
+    "en": "Products in the source data, January to October 2019",
+    "tr": "Kaynak verideki ürün, Ocak–Ekim 2019"
+   }
+  },
+  "urun_gun": {
+   "deger": 7567127.0,
+   "birim": "adet",
+   "tur": "calculated",
+   "dosya": "gunluk_stok.parquet",
+   "goster": {
+    "en": "7,567,127",
+    "tr": "7.567.127"
+   },
+   "olcu": {
+    "en": "Product-days for which I rebuilt the stock",
+    "tr": "Stoğunu yeniden kurduğum ürün-gün"
+   }
+  },
+  "tutma": {
+   "deger": 25.0,
+   "birim": "yuzde",
+   "tur": "assumed",
+   "dosya": "esikler.json",
+   "goster": {
+    "en": "25.0%",
+    "tr": "%25,0"
+   },
+   "olcu": {
+    "en": "Yearly cost of holding stock, as a share of its value",
+    "tr": "Stok tutmanın yıllık maliyeti, stok değerinin payı olarak"
+   }
+  },
+  "ikame": {
+   "deger": 50.0,
+   "birim": "yuzde",
+   "tur": "assumed",
+   "dosya": "esikler.json",
+   "goster": {
+    "en": "50.0%",
+    "tr": "%50,0"
+   },
+   "olcu": {
+    "en": "Customers who buy something else in the store when a product is missing; used for the low ends",
+    "tr": "Ürün yokken mağazada başka ürün alan müşteri; alt uçlarda kullanıldı"
+   }
+  },
+  "maliyet_farki": {
+   "deger": 10.7,
+   "birim": "yuzde",
+   "tur": "assumed",
+   "dosya": "dogrula_neden.py",
+   "goster": {
+    "en": "10.7%",
+    "tr": "%10,7"
+   },
+   "olcu": {
+    "en": "Cost check: how far real costs could sit below the record because of tax or supplier support",
+    "tr": "Maliyet sınaması: vergi veya tedarikçi desteği yüzünden asıl maliyet kayıttan ne kadar düşük olabilir"
+   }
+  }
+ },
+ "egri": [
+  99.7,
+  99.2,
+  98.4,
+  97.1,
+  95.8,
+  94.3,
+  92.8,
+  91.0,
+  89.3,
+  87.5,
+  86.1,
+  84.7,
+  83.4,
+  82.0,
+  80.9,
+  79.7,
+  78.5,
+  77.4,
+  76.3,
+  75.3,
+  74.3,
+  73.5,
+  72.8,
+  71.7,
+  70.6,
+  69.5,
+  68.3,
+  67.1
+ ],
+ "egri_ham": [
+  99.7169,
+  99.2366,
+  98.4561,
+  97.1809,
+  95.8926,
+  94.3229,
+  92.8293,
+  91.0732,
+  89.3663,
+  87.5182,
+  86.1658,
+  84.7408,
+  83.4673,
+  82.0404,
+  80.9016,
+  79.7604,
+  78.5184,
+  77.429,
+  76.3637,
+  75.303,
+  74.368,
+  73.5498,
+  72.8092,
+  71.7502,
+  70.6317,
+  69.5721,
+  68.3215,
+  67.1836
+ ],
+ "nedenler": [
+  {
+   "id": "ucuz",
+   "artis": 669,
+   "olculen": 519,
+   "kazanan": 160,
+   "kazanan_gercek": 69,
+   "stok_gun": 22,
+   "gerek_gun": 8
+  },
+  {
+   "id": "yeni",
+   "artis": 329,
+   "olculen": 233,
+   "kazanan": 30,
+   "kazanan_gercek": 24,
+   "stok_gun": 20,
+   "gerek_gun": 8
+  },
+  {
+   "id": "indirim",
+   "artis": 181,
+   "olculen": 126,
+   "kazanan": 17,
+   "kazanan_gercek": 8,
+   "stok_gun": 19,
+   "gerek_gun": 8
+  },
+  {
+   "id": "kural",
+   "artis": 549,
+   "olculen": 304,
+   "kazanan": 21,
+   "kazanan_gercek": 17,
+   "stok_gun": 36,
+   "gerek_gun": 23
+  },
+  {
+   "id": "tekrar",
+   "artis": 418,
+   "olculen": 354,
+   "kazanan": 5,
+   "kazanan_gercek": 6,
+   "stok_gun": 20,
+   "gerek_gun": 6
+  },
+  {
+   "id": "zayif",
+   "artis": 2254,
+   "olculen": 1818,
+   "kazanan": 159,
+   "kazanan_gercek": 83,
+   "stok_gun": 16,
+   "gerek_gun": 6
+  },
+  {
+   "id": "yok",
+   "artis": 700,
+   "olculen": 607,
+   "kazanan": 32,
+   "kazanan_gercek": 34,
+   "stok_gun": 11,
+   "gerek_gun": 5,
+   "buyuk": 486
+  },
+  {
+   "id": "kisa",
+   "artis": 48,
+   "olculen": 18,
+   "kazanan": 0,
+   "kazanan_gercek": 0,
+   "stok_gun": 77,
+   "gerek_gun": 24
+  }
+ ],
+ "kaynak": "Zhao, Li and Shen (2020), Naval Research Logistics, doi.org/10.1002/nav.21957",
+ "canli_ai_cagrisi": false
+}

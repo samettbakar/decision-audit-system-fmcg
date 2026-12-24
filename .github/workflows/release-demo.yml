@@ -1,0 +1,67 @@
+# Release gate for the grocery demo.
+# Nothing is published unless every check passes: each figure on the page is compared with the recorded results,
+# the page is checked to be read-only, and the files are scanned for keys. The live page is checked again after release.
+name: Release demo
+
+on:
+  push:
+    branches: [main]
+    paths: ["demo/**", ".github/workflows/release-demo.yml"]
+  pull_request:
+    paths: ["demo/**", ".github/workflows/release-demo.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-demo-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  gate:
+    name: Release gate
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Compare figures, check read-only, scan for keys
+        run: python3 demo/test_demo.py --yayin _site
+      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        if: github.event_name != 'pull_request'
+        with:
+          path: _site
+
+  publish:
+    name: Publish to GitHub Pages
+    needs: gate
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.pages.outputs.page_url }}
+    outputs:
+      url: ${{ steps.pages.outputs.page_url }}
+    steps:
+      - id: pages
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
+
+  verify:
+    name: Check the live page
+    needs: publish
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Compare the live page with the recorded results
+        env:
+          LIVE_URL: ${{ needs.publish.outputs.url }}
+        run: python3 demo/test_demo.py --canli "$LIVE_URL"

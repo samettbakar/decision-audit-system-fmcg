@@ -1,0 +1,507 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-34UyP4VAaqRmW4O+5bKWKEdzj1IohYwFwSoh67ZBjFQ='; style-src 'sha256-gvNhUHfrvC0a0jMJygOuoXRJI670GGvLBXYGbF+yt+Y='; font-src 'self'; img-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Decision Audit System, grocery, by Samet Bakar</title>
+<meta name="description" content="Was the extra stock needed? An audit of 39,469 real supermarket orders: 67.1% of the extra units were still not needed four weeks after delivery.">
+<meta name="author" content="Samet Bakar">
+<link rel="canonical" href="https://samettbakar.github.io/decision-audit-system-fmcg/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Decision Audit System, grocery: was the extra stock needed?">
+<meta property="og:description" content="39,469 real supermarket orders audited. Four weeks after delivery, 67.1% of the extra units still had not been needed.">
+<meta property="og:url" content="https://samettbakar.github.io/decision-audit-system-fmcg/">
+<meta property="og:image" content="https://samettbakar.github.io/decision-audit-system-fmcg/onizleme.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Was the extra stock needed? A shelf of 100 boxes, two thirds still full after 28 days.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="ikon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#f3f6f8">
+<style>
+@font-face{font-family:Archivo;src:url(font/archivo-latin.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:Archivo;src:url(font/archivo-latin-ext.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap;unicode-range:U+0100-0130,U+0132-02BA,U+02BD-02C5,U+02C7-02CC,U+1E00-1E9F,U+1EF2-1EFF,U+20A0-20AB,U+20AD-20C0}
+:root{--zemin:#f3f6f8;--panel:#fff;--murekkep:#16222e;--celik:#52616f;--raf:#9fb0be;--cizgi:#d3dce3;--kutu:#ffc629;--kutu-kenar:#8f6700;--iyi:#0a6350;--kotu:#a8231c;--vurgu:#0b4f9e;color-scheme:light}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:4.5rem;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--zemin);color:var(--murekkep);font:400 1.0625rem/1.55 Archivo,"Helvetica Neue",Arial,sans-serif;font-variant-numeric:tabular-nums}
+.sar{max-width:73rem;margin:0 auto;padding:0 1.5rem}
+a{color:var(--vurgu);text-underline-offset:.18em}
+:focus-visible{outline:3px solid var(--vurgu);outline-offset:2px}
+h1,h2,h3,p,ol,dl,dd{margin:0}
+h1{font-stretch:72%;font-weight:760;font-size:clamp(2.9rem,8vw,6rem);line-height:.95;letter-spacing:-.012em;max-width:13ch;text-wrap:balance}
+h2{font-stretch:80%;font-weight:720;font-size:clamp(1.9rem,4vw,2.9rem);line-height:1.04;letter-spacing:-.008em;max-width:24ch;text-wrap:balance}
+h3{font-weight:680;font-size:1.125rem;line-height:1.3}
+.not{color:var(--celik);font-size:.9375rem;max-width:72ch}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+.atla{position:absolute;left:-99rem}.atla:focus{left:1rem;top:1rem;background:var(--panel);padding:.5rem 1rem;z-index:9}
+
+header{position:sticky;top:0;z-index:5;background:var(--zemin);border-bottom:1px solid var(--cizgi)}
+header .sar{display:flex;align-items:center;gap:1.75rem;min-height:3.5rem}
+.ad{font-weight:720;margin-right:auto;white-space:nowrap}
+header nav{display:flex;gap:1.5rem}
+header nav a{color:inherit;text-decoration:none;font-size:.9375rem}
+header nav a:hover{text-decoration:underline}
+.dil{display:flex;border:1px solid var(--raf);border-radius:4px;overflow:hidden}
+.dil button{border:0;background:none;padding:.3rem .7rem;font-size:.875rem;min-height:2.1rem}
+.dil button[aria-pressed=true]{background:var(--murekkep);color:#fff}
+
+.acilis{padding-top:clamp(2.5rem,6vw,4.75rem);padding-bottom:2.75rem;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:2rem 4rem;align-items:start}
+.acilis p{max-width:44ch}
+.giris{font-size:1.25rem;line-height:1.45}
+.acilis .kim{margin-top:1rem;color:var(--celik)}
+
+.acilis .yig{margin-top:1rem;font-weight:600}
+.bag{display:flex;gap:1.5rem;margin-top:.6rem}
+.bag a{font-weight:600;padding:.35rem 0}
+
+.raflar{background:var(--panel);border-block:1px solid var(--cizgi);padding-block:2.25rem 1.75rem}
+.raflar h2{margin-bottom:.6rem}
+
+section{padding-block:3.75rem 0}
+.ust{display:grid;gap:.8rem;margin-bottom:1.5rem}
+.ust p,.alt-not{max-width:75ch}
+.bosluk{margin-top:1.75rem}
+.suz{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin-bottom:1rem}
+.suz button{border:1px solid var(--raf);background:var(--panel);border-radius:4px;padding:.4rem .75rem;font-size:.9375rem;min-height:2.5rem}
+.suz button[aria-pressed=true]{background:var(--murekkep);border-color:var(--murekkep);color:#fff}
+table{width:100%;border-collapse:collapse;background:var(--panel);font-size:.9375rem;line-height:1.4}
+th{text-align:left;font-weight:600;color:var(--celik);font-size:.875rem;vertical-align:bottom}
+th,td{padding:.65rem .75rem;border-bottom:1px solid var(--cizgi)}
+td{vertical-align:top}
+.s,.tek{white-space:nowrap}
+.s{text-align:right}
+.kay tbody tr.kayit{cursor:pointer}
+.kay tbody tr.kayit:hover{background:#edf2f6}
+.ac{border:0;background:none;padding:0;text-align:left;font-weight:600;text-decoration:underline;text-decoration-color:var(--raf);text-underline-offset:.2em}
+.soluk{color:var(--celik)}
+.ayrinti td{background:#edf2f6;padding:1rem .75rem 1.15rem}
+.ayrinti ul{margin:0;padding-left:1.1rem;max-width:80ch}
+.daha{margin-top:1rem;border:1px solid var(--murekkep);background:none;border-radius:4px;padding:.55rem 1.1rem;font-weight:600}
+.daha:hover{background:var(--murekkep);color:#fff}
+.alt-not{margin-top:1rem}
+
+
+.iyi{color:var(--iyi)}.kotu{color:var(--kotu)}
+
+.adimlar{list-style:none;padding:0;counter-reset:a;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:3.5rem}
+.adimlar li{counter-increment:a;display:grid;grid-template-columns:2.4rem 1fr;padding:1.15rem 0;border-top:1px solid var(--raf)}
+.adimlar li::before{content:counter(a);font-stretch:75%;font-weight:720;font-size:1.6rem;line-height:1.05}
+.adimlar p{max-width:52ch}
+.iki{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:1.5rem 3.5rem;margin-top:3.5rem;align-items:start}
+.iki h3{font-size:1.5rem;font-stretch:85%;font-weight:700;line-height:1.15;margin-bottom:.6rem}
+.iki td:first-child{font-weight:600;width:34%}
+footer{margin-top:4.5rem;background:var(--murekkep);color:#e8eef3;padding-block:2.5rem}
+footer a{color:#ffd566}
+footer .sar{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:1.5rem 3.5rem}
+footer p{font-size:.9375rem;max-width:72ch}
+footer p+p{margin-top:.7rem}
+
+
+.raf{display:grid;grid-template-columns:repeat(20,minmax(0,1fr));border-bottom:5px solid var(--raf);margin-top:1.5rem}
+.goz{display:flex;flex-direction:column;justify-content:flex-end;gap:2px;padding:0 1.5px}
+.kutu{display:block;height:1.4rem;border:1px dashed var(--raf);border-radius:1px}
+.kutu.dolu{border:1px solid var(--kutu-kenar)}
+.kutu i{display:block;height:100%;width:0;background:var(--kutu)}
+.gun{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:.6rem 1.5rem;align-items:center;margin-top:1.1rem}
+.gun output{font-stretch:80%;font-weight:720;font-size:1.375rem;min-width:19rem}
+.gun input{width:100%;accent-color:var(--murekkep);height:2.5rem;margin:0}
+.dug{border:1px solid var(--murekkep);background:none;border-radius:4px;padding:.5rem 1rem;font-weight:600;min-height:2.6rem}
+.dug:hover{background:var(--murekkep);color:#fff}
+.raflar .not+.not{margin-top:.6rem}
+
+.aralik{display:grid;gap:1.4rem;margin:1.75rem 0 1.25rem}
+.aralik>div{display:grid;grid-template-columns:17rem minmax(0,1fr);gap:.35rem 1.5rem;align-items:center}
+.aralik b{font-weight:600;line-height:1.3}
+.eksen{position:relative;height:3.4rem}
+.eksen::before{content:"";position:absolute;left:0;right:0;top:.85rem;height:1px;background:var(--cizgi)}
+.eksen .sifir{position:absolute;top:0;width:2px;height:1.7rem;background:var(--murekkep);margin-left:-1px}
+.eksen .bant{position:absolute;top:.3rem;height:1.1rem;background:var(--celik);border-radius:2px;min-width:3px}
+.eksen .bant.arti{background:var(--iyi)}.eksen .bant.eksi{background:var(--kotu)}
+.eksen .nokta{position:absolute;top:0;width:4px;height:1.7rem;margin-left:-2px;background:var(--murekkep)}
+.eksen .deger{position:absolute;top:1.85rem;font-size:.9375rem;font-weight:600;white-space:nowrap}
+.eksen .deger.sol{transform:translateX(-100%)}.eksen .deger.orta{transform:translateX(-50%)}
+
+.oran{display:grid;gap:1rem;margin:1.75rem 0 1.25rem}
+.oran>div{display:grid;grid-template-columns:21rem minmax(0,1fr) 9.5rem;gap:.3rem 1.5rem;align-items:center}
+.oran b{font-weight:600;line-height:1.3}
+.iz{height:1.5rem;border:1px solid var(--raf);background:var(--panel)}
+.iz i{display:block;height:100%;background:var(--celik);min-width:2px}
+.iz.iyi-iz i{background:var(--iyi)}
+.oran .p{text-align:right;font-weight:680;font-stretch:85%;font-size:1.125rem;white-space:nowrap}
+.gunler{display:grid;gap:.9rem}
+.gunler div{display:grid;grid-template-columns:repeat(16,minmax(0,2.6rem));gap:3px;align-items:end}
+.gunler p{grid-column:1/-1}
+.gunler i{height:1.55rem;background:var(--kutu);border:1px solid var(--kutu-kenar);border-radius:1px}
+.gunler .g i{background:var(--celik);border-color:var(--celik)}
+
+.neden tbody tr.kayit{cursor:pointer}.neden tbody tr.kayit:hover{background:#edf2f6}
+tfoot td{font-weight:680;border-bottom:0;border-top:2px solid var(--raf)}
+.buyuk td{vertical-align:middle}
+.buyuk td:first-child{font-stretch:80%;font-weight:720;font-size:1.6rem;line-height:1.15;width:13rem;white-space:nowrap}
+.sayi td:first-child{font-weight:680;white-space:nowrap;font-stretch:85%;font-size:1.0625rem}
+.sayi td:last-child{font-size:.875rem;color:var(--celik);overflow-wrap:anywhere}
+.kardes{background:var(--panel);border:1px solid var(--cizgi);padding:1.75rem 2rem;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:1rem 3rem;align-items:center;margin-top:4rem}
+.kardes h2{font-size:clamp(1.5rem,3vw,2rem)}
+.kardes p{margin-top:.5rem;max-width:60ch}
+.kardes a{font-weight:600;border:1px solid var(--murekkep);border-radius:4px;padding:.7rem 1.2rem;color:inherit;text-decoration:none;white-space:nowrap}
+.kardes a:hover{background:var(--murekkep);color:#fff}
+.bag{flex-wrap:wrap}
+.dar{max-width:75ch}
+
+@media (max-width:60rem){
+  .acilis,.iki,footer .sar{grid-template-columns:minmax(0,1fr)}
+  .adimlar{grid-template-columns:minmax(0,1fr)}
+  .aralik>div,.oran>div{grid-template-columns:minmax(0,1fr) auto}
+  .aralik>div>b,.aralik .eksen{grid-column:1/-1}
+  .oran .iz{grid-column:1/-1;grid-row:2}
+}
+@media (max-width:44rem){
+  .sar{padding-inline:1.1rem}
+  header nav{display:none}
+  .kutu{height:1.15rem}
+  .gun{grid-template-columns:minmax(0,1fr) auto}.gun output{min-width:0;grid-column:1/-1}.gun input{grid-row:2}
+  .kay thead{display:none}
+  .kay tbody tr.kayit,.kay tfoot tr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.3rem .8rem;padding:.9rem;border-bottom:1px solid var(--cizgi);align-items:end}
+  .kay tr.kayit td,.kay tfoot td{padding:0;border:0;text-align:left;white-space:normal}
+  .kay tr td:first-child{grid-column:1/-1}
+  .kay td[data-ad]::before{content:attr(data-ad);display:block;color:var(--celik);font-size:.8125rem;font-weight:400}
+  .ayrinti,.ayrinti td{display:block}
+  .iki td{display:block;padding:.2rem .9rem}.iki td:first-child{width:auto;border:0;padding-top:.8rem}.iki td:last-child{padding-bottom:.8rem}
+  .buyuk td{display:block;padding:.2rem .9rem}.buyuk td:first-child{width:auto;border:0;padding-top:.8rem}.buyuk td:last-child{padding-bottom:.8rem}
+  .sayi thead{display:none}
+  .sayi tr{display:grid;grid-template-columns:auto minmax(0,1fr);gap:.1rem 1rem;padding:.75rem .9rem;border-bottom:1px solid var(--cizgi)}
+  .sayi td{padding:0;border:0}.sayi td:nth-child(2),.sayi td:last-child{grid-column:1/-1}.sayi td:nth-child(3){grid-row:1;grid-column:2;text-align:right;color:var(--celik);font-size:.875rem}
+  .kardes a{text-align:center}
+  .kardes{grid-template-columns:minmax(0,1fr);padding:1.25rem 1.1rem}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<a class="atla" href="#sonuc" data-i="atla">Skip to results</a>
+<header><div class="sar">
+  <span class="ad">Decision Audit System</span>
+  <nav aria-label="Sections">
+    <a href="#sonuc" data-i="nav1">Was it needed?</a>
+    <a href="#deger" data-i="nav2">What does cutting bring?</a>
+    <a href="#yapim" data-i="nav3">How I built it</a>
+  </nav>
+  <div class="dil" role="group" aria-label="Language / Dil">
+    <button type="button" data-dil="en" aria-pressed="true" lang="en">English</button>
+    <button type="button" data-dil="tr" aria-pressed="false" lang="tr">Türkçe</button>
+  </div>
+</div></header>
+
+<main>
+<div class="sar acilis">
+  <h1 data-i="h1">Was the extra stock needed?</h1>
+  <div>
+    <p class="giris" data-i="giris">Four weeks after delivery, 67.1% of the extra units still had not been needed. I built a system that finds this in a supermarket's real orders, shows what it did to profit and gives the planner the evidence.</p>
+    <p class="kim" data-i="kim">Samet Bakar, AI Solution Architect. More than 10 years in retail, including demand and stock planning for 35 countries.</p>
+    <p class="yig" data-i="yig">Python, SQL, DuckDB, Parquet, statistical testing, GitHub Actions</p>
+    <p class="bag"><a href="https://www.linkedin.com/in/sametbakar" rel="noopener">LinkedIn</a><a href="https://github.com/samettbakar/decision-audit-system-fmcg" rel="noopener">GitHub</a><a href="https://samettbakar.github.io/decision-audit-system/" rel="noopener" data-i="kardes_a">Fashion retail demo</a></p>
+  </div>
+</div>
+
+<div class="raflar" id="sonuc"><div class="sar">
+  <h2 data-i="raf_h">After 28 days, two thirds was still not needed</h2>
+  <p class="not" data-i="raf_not">3,209 stock increases with 174,878 extra units, followed day by day after delivery. Calculated from one supermarket's real orders, sales and stock, July to September 2019.</p>
+  <div class="raf" id="raf" role="img" data-ia="raf_a" aria-label="A shelf of 100 boxes. Each full box is 1% of the extra units that were still not needed on the chosen day."></div>
+  <div class="gun">
+    <output id="gun_yazi" for="gun"></output>
+    <input type="range" id="gun" min="1" max="28" value="28" step="1" data-ia="gun_a" aria-label="Days after delivery">
+    <button type="button" class="dug" id="oynat" data-i="oynat">Play the 28 days</button>
+  </div>
+  <p class="not" data-i="oku">One box is 1% of the extra units. A box leaves the shelf when the store needs it.</p>
+</div></div>
+
+<section id="deger"><div class="sar">
+  <div class="ust">
+    <h2 data-i="kar_h">Cut the oversized orders: 3.4% less stock, profit intact</h2>
+    <p data-i="kar_p">Simulated on real sales. I replayed the same three months with one rule: when an order runs past a generous ceiling, cut it back to that ceiling. It cut 518 of 28,030 orders across 5,317 tested products. Average stock fell by 69,836 in local currency and profit rose by 1,924, with lost sales, holding cost and stock loss already taken off.</p>
+  </div>
+  <div class="aralik" id="kar"></div>
+  <p data-i="kar_not" class="dar">The bar shows the profit change over three months with its 95% range, at the cost on file and the price customers paid. If tax or supplier support makes the real cost 10.7% lower, the change is −2,539 (−5,413 to −183). Either way profit barely moves, +0.2% or −0.1%, while the money tied up in stock is freed. I also tested topping orders up: it brought no reliable gain, so I left it out of the rule.</p>
+  <p class="not alt-not" data-i="kar_tavan">The ceiling is the highest of three: at least four weeks of demand with a safety margin, the best four weeks of sales so far, and the shelf capacity.</p>
+</div></section>
+
+<section id="siparis"><div class="sar">
+  <div class="ust">
+    <h2 data-i="sip_h">5,148 orders went above the need, few paid off</h2>
+    <p data-i="sip_p">For each order I calculated what sales, stock on hand and delivery time called for. The part above that is an increase, the part below is a cut. Then I followed what happened.</p>
+  </div>
+  <div class="oran" id="oran"></div>
+  <p class="not" data-i="sip_not">Paid off means the extra units earned more than they cost. 3,979 increases and 562 of the 1,340 cuts had complete records and could be measured. 10 products made 50.9% of the profit from the increases that paid off.</p>
+  <div class="iki">
+    <div><h3 data-i="gun_h">The typical product had 16 days of stock when more was ordered. It needed 6.</h3><p class="not" data-i="gun_not">Calculated, median of the 3,979 measured increases.</p></div>
+    <div class="gunler" id="gunler"></div>
+  </div>
+</div></section>
+
+<section id="indirim"><div class="sar">
+  <div class="ust">
+    <h2 data-i="ind_h">Discounts took their share of the profit</h2>
+    <p data-i="ind_p">A discount was the one strong sign next to increases that paid off. It also lowered the price those units sold at. This is the combined result of all 3,979 measured increases, in local currency.</p>
+  </div>
+  <div class="aralik" id="para"></div>
+  <p class="not" data-i="ind_not">Calculated. The low end assumes half of the buyers would have bought something else in the store, the high end counts every sale as extra. A discount next to a sale is a sign, not proof that it made the sale.</p>
+</div></section>
+
+<section id="neden"><div class="sar">
+  <div class="ust">
+    <h2 data-i="ned_h">Why stock was raised</h2>
+    <p data-i="ned_p">Inferred. The data holds no written reasons, so I read the traces around each order, such as a lower purchase cost. They show what fits the data, not what the planner had in mind. Select a reason to open it.</p>
+  </div>
+  <table class="kay neden"><thead><tr>
+    <th data-i="n1">Inferred reason</th><th class="s" data-i="n2">Increases</th><th class="s" data-i="n3">Stock on hand, days</th><th class="s" data-i="n4">Needed, days</th><th class="s" data-i="n5">Measured</th><th class="s" data-i="n6">Paid off</th>
+  </tr></thead><tbody id="nedenler"></tbody><tfoot id="toplam"></tfoot></table>
+  <p class="not alt-not" data-i="ned_not">Paid off is at the price before the order. Days are medians. My assessment is my own reading from my planning years, given on one real example per pattern before I saw how it turned out. It is not the store's record.</p>
+</div></section>
+
+<section id="kayit"><div class="sar">
+  <div class="ust">
+    <h2 data-i="acik_h">The records behind the orders had gaps</h2>
+    <p data-i="acik_p">An order is only as good as the record it relies on, so the system checks those too.</p>
+  </div>
+  <table class="buyuk"><tbody id="aciklar"></tbody></table>
+</div></section>
+
+<section id="yapim"><div class="sar">
+  <div class="ust">
+    <h2 data-i="yap_h">From the problem to the evidence</h2>
+    <p data-i="yap_p">I set the problem, the scope and the success criteria, made every decision and built the system end to end.</p>
+  </div>
+  <ol class="adimlar" id="adimlar"></ol>
+  <div class="iki">
+    <div><h3 data-i="ops_h">How I keep it reliable</h3><p class="not" data-i="ops_p">Checks behind the results and behind this page.</p></div>
+    <table><tbody id="ops"></tbody></table>
+  </div>
+</div></section>
+
+<section id="sayilar"><div class="sar">
+  <div class="ust">
+    <h2 data-i="say_h">Every number, on record</h2>
+    <p data-i="say_p">What each figure measures, what kind it is and which result file it comes from. Real is recorded in the store's data. Calculated is worked out from it. Simulated replays the same sales with a rule. Assumed is not in the data, I chose it.</p>
+  </div>
+  <div class="suz" id="suz" role="group" data-ia="suz_a" aria-label="Filter"></div>
+  <table class="sayi"><thead><tr><th data-i="t1">Number</th><th data-i="t2">What it measures</th><th data-i="t3">Kind</th><th data-i="t4">Source file</th></tr></thead><tbody id="tablo"></tbody></table>
+  <button type="button" class="daha" id="daha"></button>
+  <div class="kardes">
+    <div><h2 data-i="kd_h">The same question in fashion and footwear</h2><p data-i="kd_p">A separate demo on separate data. There, AI also checks the reason the planner wrote. The two results are never added up.</p></div>
+    <a href="https://samettbakar.github.io/decision-audit-system/" rel="noopener" data-i="kd_a">Open the fashion demo</a>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="sar">
+  <div>
+    <p><span data-i="alt1">Data:</span> L. Zhao, L. Li and Z.-J. M. Shen (2020), <a href="https://doi.org/10.1002/nav.21957" rel="noopener">Transactional and in-store display data of a large supermarket for data-driven decision-making</a>, Naval Research Logistics 67(8), 617–626.</p>
+    <p data-i="alt2">What I did with the data: mapped it to standard tables, rebuilt the daily stock, calculated the need behind each order and followed the outcome. This page shows combined results only.</p>
+    <p data-i="alt3">One supermarket, three months. These are results for this store, not rates for other stores.</p>
+  </div>
+  <div>
+    <p data-i="hak">© 2026 Samet Bakar. All rights reserved.</p>
+    <p><a href="https://www.linkedin.com/in/sametbakar" rel="noopener">LinkedIn</a>, <a href="https://github.com/samettbakar/decision-audit-system-fmcg" rel="noopener">GitHub</a></p>
+  </div>
+</div></footer>
+
+<script type="application/json" id="veri">{"rakamlar":{"siparis":{"deger":39469.0,"birim":"adet","tur":"real","dosya":"kilitli-amac.parquet","goster":{"en":"39,469","tr":"39.469"},"olcu":{"en":"Supermarket orders compared with the calculated need, July to September 2019","tr":"Hesaplanan ihtiyaçla karşılaştırılan süpermarket siparişi, Temmuz–Eylül 2019"}},"artis":{"deger":5148.0,"birim":"adet","tur":"calculated","dosya":"kilitli-amac.parquet","goster":{"en":"5,148","tr":"5.148"},"olcu":{"en":"Orders above what sales, stock on hand and delivery time called for","tr":"Satışın, eldeki stoğun ve teslim süresinin gerektirdiğinden fazla olan sipariş"}},"artis_pay":{"deger":13.0431,"birim":"yuzde","tur":"calculated","dosya":"kilitli-amac.parquet","goster":{"en":"13.0%","tr":"%13,0"},"olcu":{"en":"Share of the checked orders that were above the need","tr":"İncelenen siparişler içinde ihtiyacın üstünde olanların payı"}},"izlenen":{"deger":3209.0,"birim":"adet","tur":"calculated","dosya":"yan_yana.py + kilitli-neden.parquet","goster":{"en":"3,209","tr":"3.209"},"olcu":{"en":"Increases that could be followed for 28 days after delivery","tr":"Teslimden sonra 28 gün izlenebilen artış"}},"fazla_adet":{"deger":174878.0,"birim":"adet","tur":"calculated","dosya":"yan_yana.py + kilitli-neden.parquet","goster":{"en":"174,878","tr":"174.878"},"olcu":{"en":"Extra units in those increases","tr":"Bu artışlardaki fazla adet"}},"pay28":{"deger":67.1836,"birim":"yuzde","tur":"calculated","dosya":"yan_yana.py + kilitli-neden.parquet","goster":{"en":"67.1%","tr":"%67,1"},"olcu":{"en":"Share of the extra units still not needed 28 days after delivery","tr":"Teslimden 28 gün sonra hâlâ ihtiyaç duyulmamış fazla adedin payı"}},"stok_gun":{"deger":16.0,"birim":"adet","tur":"calculated","dosya":"kilitli-neden.parquet","goster":{"en":"16","tr":"16"},"olcu":{"en":"Days of stock on hand when more was ordered, median of the measured increases","tr":"Yeni sipariş verilirken elde kaç günlük stok vardı, ölçülen artışların ortancası"}},"gerek_gun":{"deger":6.0,"birim":"adet","tur":"calculated","dosya":"kilitli-neden.parquet","goster":{"en":"6","tr":"6"},"olcu":{"en":"Days the stock had to cover: delivery time plus order cycle, median","tr":"Stoğun kaç gün yetmesi gerekiyordu: teslim süresi artı sipariş aralığı, ortanca"}},"olculen":{"deger":3979.0,"birim":"adet","tur":"calculated","dosya":"kilitli-neden.parquet","goster":{"en":"3,979","tr":"3.979"},"olcu":{"en":"Increases with complete delivery and stock records, followed for two order cycles","tr":"Teslim ve stok kaydı tam olan, iki sipariş dönemi boyunca izlenen artış"}},"kazanan":{"deger":424.0,"birim":"adet","tur":"calculated","dosya":"kilitli-neden.parquet","goster":{"en":"424","tr":"424"},"olcu":{"en":"Measured increases that earned more than they cost, at the price before the order","tr":"Sipariş öncesi fiyatla, maliyetinden fazla kazandıran ölçülmüş artış"}},"kazanan_gercek":{"deger":241.0,"birim":"adet","tur":"calculated","dosya":"kilitli-neden.parquet","goster":{"en":"241","tr":"241"},"olcu":{"en":"Measured increases that earned more than they cost, at the price customers paid","tr":"Müşterinin ödediği fiyatla, maliyetinden fazla kazandıran ölçülmüş artış"}},"tekrar_olculen":{"deger":354.0,"birim":"adet","tur":"calculated","dosya":"kilitli-amac.parquet + kilitli-neden.parquet","goster":{"en":"354","tr":"354"},"olcu":{"en":"Measured increases where the usual quantity was ordered again","tr":"Her zamanki miktarın yeniden sipariş edildiği ölçülmüş artış"}},"tekrar_kazanan":{"deger":5.0,"birim":"adet","tur":"calculated","dosya":"kilitli-amac.parquet + kilitli-neden.parquet","goster":{"en":"5","tr":"5"},"olcu":{"en":"Of those, increases that earned more than they cost, at the price before the order","tr":"Bunlardan sipariş öncesi fiyatla maliyetinden fazla kazandıran"}},"azaltma":{"deger":1340.0,"birim":"adet","tur":"calculated","dosya":"kilitli-sapma-d.parquet","goster":{"en":"1,340","tr":"1.340"},"olcu":{"en":"Orders below the calculated need","tr":"Hesaplanan ihtiyacın altında kalan sipariş"}},"azaltma_olculen":{"deger":562.0,"birim":"adet","tur":"calculated","dosya":"kilitli-sapma-d.parquet","goster":{"en":"562","tr":"562"},"olcu":{"en":"Of those, cuts that could be measured","tr":"Bunlardan ölçülebilen azaltma"}},"azaltma_iyi":{"deger":531.0,"birim":"adet","tur":"calculated","dosya":"kilitli-sapma-d.parquet","goster":{"en":"531","tr":"531"},"olcu":{"en":"Measured cuts that lost the store no money","tr":"Mağazaya para kaybettirmeyen ölçülmüş azaltma"}},"ilk10":{"deger":50.9747,"birim":"yuzde","tur":"calculated","dosya":"kilitli-neden.parquet","goster":{"en":"50.9%","tr":"%50,9"},"olcu":{"en":"Share of the profit from increases that paid off that came from 10 products","tr":"Kazandıran artışların kârında 10 ürünün payı"}},"para_once_alt":{"deger":-4772.3105,"birim":"tutar","tur":"calculated","dosya":"kilitli-neden.parquet","goster":{"en":"−4,772","tr":"−4.772"},"olcu":{"en":"Combined result of the measured increases at the price before the order, low end, local currency","tr":"Ölçülen artışların toplam sonucu, sipariş öncesi fiyatla, alt uç, yerel para birimi"}},"para_once_ust":{"deger":23761.5139,"birim":"tutar","tur":"calculated","dosya":"kilitli-neden.parquet","goster":{"en":"+23,761","tr":"+23.761"},"olcu":{"en":"The same, high end","tr":"Aynı sonuç, üst uç"}},"para_gercek_alt":{"deger":-24842.0465,"birim":"tutar","tur":"calculated","dosya":"kilitli-neden.parquet","goster":{"en":"−24,842","tr":"−24.842"},"olcu":{"en":"Combined result at the price customers paid, low end","tr":"Müşterinin ödediği fiyatla toplam sonuç, alt uç"}},"para_gercek_ust":{"deger":-16377.9582,"birim":"tutar","tur":"calculated","dosya":"kilitli-neden.parquet","goster":{"en":"−16,378","tr":"−16.378"},"olcu":{"en":"The same, high end","tr":"Aynı sonuç, üst uç"}},"para_maliyet_alt":{"deger":-10337.1911,"birim":"tutar","tur":"assumed","dosya":"kilitli-neden.parquet","goster":{"en":"−10,337","tr":"−10.337"},"olcu":{"en":"Combined result at the price customers paid if real costs are 10.7% below the record, low end","tr":"Asıl maliyet kayıttakinden %10,7 düşükse, müşterinin ödediği fiyatla toplam sonuç, alt uç"}},"para_maliyet_ust":{"deger":9067.9962,"birim":"tutar","tur":"assumed","dosya":"kilitli-neden.parquet","goster":{"en":"+9,067","tr":"+9.067"},"olcu":{"en":"The same, high end","tr":"Aynı sonuç, üst uç"}},"kar":{"deger":1924.2452,"birim":"tutar","tur":"simulated","dosya":"roi-sinama.parquet","goster":{"en":"+1,924","tr":"+1.924"},"olcu":{"en":"Profit gain from cutting oversized orders back, three months, at the price customers paid and the recorded cost, local currency","tr":"Aşırı büyük siparişleri kesmenin üç aylık kâr artışı, müşterinin ödediği fiyat ve kayıtlı maliyetle, yerel para birimi"}},"kar_alt":{"deger":188.2964,"birim":"tutar","tur":"simulated","dosya":"roi-sinama.parquet","goster":{"en":"+188","tr":"+188"},"olcu":{"en":"The same gain, low end of the 95% range","tr":"Aynı artış, %95 aralığın alt ucu"}},"kar_ust":{"deger":3683.62,"birim":"tutar","tur":"simulated","dosya":"roi-sinama.parquet","goster":{"en":"+3,683","tr":"+3.683"},"olcu":{"en":"The same gain, high end of the 95% range","tr":"Aynı artış, %95 aralığın üst ucu"}},"kar_m":{"deger":-2538.7385,"birim":"tutar","tur":"simulated","dosya":"roi-sinama.parquet","goster":{"en":"−2,539","tr":"−2.539"},"olcu":{"en":"The same cuts if real costs are 10.7% below the record","tr":"Asıl maliyet kayıttakinden %10,7 düşükse aynı kesmenin sonucu"}},"kar_m_alt":{"deger":-5412.723,"birim":"tutar","tur":"simulated","dosya":"roi-sinama.parquet","goster":{"en":"−5,413","tr":"−5.413"},"olcu":{"en":"The same, low end of the 95% range","tr":"Aynı sonuç, %95 aralığın alt ucu"}},"kar_m_ust":{"deger":-183.0729,"birim":"tutar","tur":"simulated","dosya":"roi-sinama.parquet","goster":{"en":"−183","tr":"−183"},"olcu":{"en":"The same, high end of the 95% range","tr":"Aynı sonuç, %95 aralığın üst ucu"}},"stok_azalma":{"deger":3.4918,"birim":"yuzde","tur":"simulated","dosya":"roi-sinama.parquet","goster":{"en":"3.4%","tr":"%3,4"},"olcu":{"en":"Drop in average stock value on the tested products after the cuts","tr":"Kesmeden sonra denenen ürünlerde ortalama stok değerindeki düşüş"}},"stok_azalma_tutar":{"deger":69836.5354,"birim":"adet","tur":"simulated","dosya":"roi-sinama.parquet","goster":{"en":"69,836","tr":"69.836"},"olcu":{"en":"The same drop as an amount, local currency","tr":"Aynı düşüşün tutarı, yerel para birimi"}},"kar_oran":{"deger":0.2039,"birim":"yuzde","tur":"simulated","dosya":"roi-sinama.parquet","goster":{"en":"0.2%","tr":"%0,2"},"olcu":{"en":"The profit gain as a share of these products' profit, at the cost on file","tr":"Kâr artışının bu ürünlerin kârındaki payı, kayıttaki maliyetle"}},"kar_m_oran":{"deger":0.1304,"birim":"yuzde","tur":"simulated","dosya":"roi-sinama.parquet","goster":{"en":"0.1%","tr":"%0,1"},"olcu":{"en":"The profit drop as a share of these products' profit, if real costs are 10.7% below the record","tr":"Asıl maliyet kayıttakinden %10,7 düşükse kâr düşüşünün bu ürünlerin kârındaki payı"}},"kesilen_siparis":{"deger":518.0,"birim":"adet","tur":"simulated","dosya":"roi-sinama.parquet","goster":{"en":"518","tr":"518"},"olcu":{"en":"Orders the rule cut back","tr":"Kuralın kestiği sipariş"}},"deneme_siparis":{"deger":28030.0,"birim":"adet","tur":"real","dosya":"kilitli-sinav.txt","goster":{"en":"28,030","tr":"28.030"},"olcu":{"en":"Order lines of the tested products, July to September 2019","tr":"Denenen ürünlerin sipariş satırı, Temmuz–Eylül 2019"}},"deneme_urun":{"deger":5317.0,"birim":"adet","tur":"real","dosya":"kilitli-sinav.txt","goster":{"en":"5,317","tr":"5.317"},"olcu":{"en":"Products the rule was tested on: regular sellers with complete records in all three months","tr":"Kuralın denendiği ürün: düzenli satan ve üç ayda da kaydı tam olanlar"}},"teslim":{"deger":64276.0,"birim":"adet","tur":"real","dosya":"kilitli-A1.parquet","goster":{"en":"64,276","tr":"64.276"},"olcu":{"en":"Deliveries with a lead time on file, July to October 2019","tr":"Teslim süresi kayıtlı olan teslimat, Temmuz–Ekim 2019"}},"gec":{"deger":13166.0,"birim":"adet","tur":"real","dosya":"kilitli-A1.parquet","goster":{"en":"13,166","tr":"13.166"},"olcu":{"en":"Of those, deliveries that came later than the lead time on file","tr":"Bunlardan kayıtlı süreden geç gelen"}},"gec_pay":{"deger":20.4835,"birim":"yuzde","tur":"real","dosya":"kilitli-A1.parquet","goster":{"en":"20.4%","tr":"%20,4"},"olcu":{"en":"Share of late deliveries","tr":"Geç gelen teslimatın payı"}},"tum_teslim":{"deger":77096.0,"birim":"adet","tur":"real","dosya":"kilitli-A1.parquet","goster":{"en":"77,096","tr":"77.096"},"olcu":{"en":"All orders in the lead time check, July to October 2019","tr":"Teslim süresi denetimindeki bütün siparişler, Temmuz–Ekim 2019"}},"bos":{"deger":12820.0,"birim":"adet","tur":"real","dosya":"kilitli-A1.parquet","goster":{"en":"12,820","tr":"12.820"},"olcu":{"en":"Of those, orders with no lead time on file","tr":"Bunlardan teslim süresi kaydı olmayan"}},"bos_pay":{"deger":16.6286,"birim":"yuzde","tur":"real","dosya":"kilitli-A1.parquet","goster":{"en":"16.6%","tr":"%16,6"},"olcu":{"en":"Share of orders with no lead time on file","tr":"Teslim süresi kaydı olmayan siparişin payı"}},"verilmeyen":{"deger":1329.0,"birim":"adet","tur":"calculated","dosya":"kilitli-amac-A4.parquet","goster":{"en":"1,329","tr":"1.329"},"olcu":{"en":"Orders that looked due and were never placed","tr":"Zamanı gelmiş görünen ama verilmemiş sipariş"}},"hayalet":{"deger":255.0,"birim":"adet","tur":"calculated","dosya":"kilitli-amac-A4.parquet","goster":{"en":"255","tr":"255"},"olcu":{"en":"Of those, orders hidden by stock listed as on the way that never came","tr":"Bunlardan hiç gelmeyen yoldaki mal kaydı yüzünden gizli kalan"}},"olu_alt":{"deger":14.1549,"birim":"yuzde","tur":"calculated","dosya":"kilitli-A13.parquet","goster":{"en":"14.1%","tr":"%14,1"},"olcu":{"en":"Lowest monthly share of stock value in products with no sale in 90 days, July to October 2019","tr":"90 gündür satmayan ürünlerin stok değerindeki payı, dört ayın en düşüğü, Temmuz–Ekim 2019"}},"olu_ust":{"deger":15.5907,"birim":"yuzde","tur":"calculated","dosya":"kilitli-A13.parquet","goster":{"en":"15.5%","tr":"%15,5"},"olcu":{"en":"Highest monthly share, same check","tr":"Aynı denetim, dört ayın en yükseği"}},"urun":{"deger":28757.0,"birim":"adet","tur":"real","dosya":"urun.parquet","goster":{"en":"28,757","tr":"28.757"},"olcu":{"en":"Products in the source data, January to October 2019","tr":"Kaynak verideki ürün, Ocak–Ekim 2019"}},"urun_gun":{"deger":7567127.0,"birim":"adet","tur":"calculated","dosya":"gunluk_stok.parquet","goster":{"en":"7,567,127","tr":"7.567.127"},"olcu":{"en":"Product-days for which I rebuilt the stock","tr":"Stoğunu yeniden kurduğum ürün-gün"}},"tutma":{"deger":25.0,"birim":"yuzde","tur":"assumed","dosya":"esikler.json","goster":{"en":"25.0%","tr":"%25,0"},"olcu":{"en":"Yearly cost of holding stock, as a share of its value","tr":"Stok tutmanın yıllık maliyeti, stok değerinin payı olarak"}},"ikame":{"deger":50.0,"birim":"yuzde","tur":"assumed","dosya":"esikler.json","goster":{"en":"50.0%","tr":"%50,0"},"olcu":{"en":"Customers who buy something else in the store when a product is missing; used for the low ends","tr":"Ürün yokken mağazada başka ürün alan müşteri; alt uçlarda kullanıldı"}},"maliyet_farki":{"deger":10.7,"birim":"yuzde","tur":"assumed","dosya":"dogrula_neden.py","goster":{"en":"10.7%","tr":"%10,7"},"olcu":{"en":"Cost check: how far real costs could sit below the record because of tax or supplier support","tr":"Maliyet sınaması: vergi veya tedarikçi desteği yüzünden asıl maliyet kayıttan ne kadar düşük olabilir"}}},"egri":[99.7,99.2,98.4,97.1,95.8,94.3,92.8,91.0,89.3,87.5,86.1,84.7,83.4,82.0,80.9,79.7,78.5,77.4,76.3,75.3,74.3,73.5,72.8,71.7,70.6,69.5,68.3,67.1],"egri_ham":[99.7169,99.2366,98.4561,97.1809,95.8926,94.3229,92.8293,91.0732,89.3663,87.5182,86.1658,84.7408,83.4673,82.0404,80.9016,79.7604,78.5184,77.429,76.3637,75.303,74.368,73.5498,72.8092,71.7502,70.6317,69.5721,68.3215,67.1836],"nedenler":[{"id":"ucuz","artis":669,"olculen":519,"kazanan":160,"kazanan_gercek":69,"stok_gun":22,"gerek_gun":8},{"id":"yeni","artis":329,"olculen":233,"kazanan":30,"kazanan_gercek":24,"stok_gun":20,"gerek_gun":8},{"id":"indirim","artis":181,"olculen":126,"kazanan":17,"kazanan_gercek":8,"stok_gun":19,"gerek_gun":8},{"id":"kural","artis":549,"olculen":304,"kazanan":21,"kazanan_gercek":17,"stok_gun":36,"gerek_gun":23},{"id":"tekrar","artis":418,"olculen":354,"kazanan":5,"kazanan_gercek":6,"stok_gun":20,"gerek_gun":6},{"id":"zayif","artis":2254,"olculen":1818,"kazanan":159,"kazanan_gercek":83,"stok_gun":16,"gerek_gun":6},{"id":"yok","artis":700,"olculen":607,"kazanan":32,"kazanan_gercek":34,"stok_gun":11,"gerek_gun":5,"buyuk":486},{"id":"kisa","artis":48,"olculen":18,"kazanan":0,"kazanan_gercek":0,"stok_gun":77,"gerek_gun":24}],"kaynak":"Zhao, Li and Shen (2020), Naval Research Logistics, doi.org/10.1002/nav.21957","canli_ai_cagrisi":false}</script>
+<script>
+(() => {
+"use strict";
+const TR = {
+  atla:"Sonuçlara geç", nav1:"Gerekli miydi?", nav2:"Kesmek ne kazandırır?", nav3:"Nasıl kurdum",
+  h1:"Fazla stok gerekli miydi?",
+  giris:"Teslimden dört hafta sonra fazla adedin %67,1'ine hâlâ ihtiyaç duyulmamıştı. Bunu bir süpermarketin gerçek siparişlerinde bulan, kâra etkisini gösteren ve kanıtı planlamacıya veren bir sistem kurdum.",
+  kim:"Samet Bakar, AI Solution Architect. 10 yılı aşkın perakende deneyimi, bir bölümünde 35 ülkenin talep ve stok planlaması.",
+  yig:"Python, SQL, DuckDB, Parquet, istatistiksel sınama, GitHub Actions",
+  kardes_a:"Giyim perakendesi demosu",
+  raf_h:"28 gün sonra üçte ikisine hâlâ ihtiyaç yoktu",
+  raf_not:"174.878 fazla adet getiren 3.209 stok artışı, teslimden sonra gün gün izlendi. Bir süpermarketin Temmuz–Eylül 2019 arasındaki gerçek sipariş, satış ve stok kayıtlarından hesaplandı.",
+  raf_a:"100 kutuluk bir raf. Her dolu kutu, seçilen günde hâlâ ihtiyaç duyulmamış fazla adedin %1'i.",
+  gun_a:"Teslimden sonraki gün", oynat:"28 günü oynat",
+  oku:"Bir kutu, fazla adedin %1'i. Mağaza ona ihtiyaç duyunca kutu raftan çıkar.",
+  kar_h:"Aşırı büyük siparişleri kes: %3,4 daha az stok, kâr yerinde",
+  kar_p:"Gerçek satışlar üzerinde simüle edildi. Aynı üç ayı tek kuralla yeniden oynattım: sipariş geniş tutulmuş bir tavanı aşarsa o tavana indir. Kural, denenen 5.317 üründe 28.030 siparişin 518'ini kesti. Ortalama stok yerel para birimiyle 69.836 azaldı, kâr 1.924 arttı. Kaçan satış, stok tutma maliyeti ve stok kaybı bu kârdan zaten düşüldü.",
+  kar_not:"Çubuk, üç aylık kâr farkını %95 aralığıyla gösterir; kayıttaki maliyet ve müşterinin ödediği fiyatla. Vergi ya da tedarikçi desteği asıl maliyeti %10,7 düşürüyorsa fark −2.539 olur (−5.413 ile −183 arası). İki durumda da kâr neredeyse yerinde kalır, +%0,2 ya da −%0,1; stoğa bağlı para ise serbest kalır. Siparişi tamamlamayı da denedim: güvenilir bir kazanç getirmedi, kurala almadım.",
+  kar_tavan:"Tavan şu üçünün en yükseğidir: güvenlik payıyla en az dört haftalık talep, o güne kadarki en iyi dört haftanın satışı ve raf kapasitesi.",
+  sip_h:"5.148 sipariş ihtiyacı aştı, azı kazandırdı",
+  sip_p:"Her sipariş için satışın, eldeki stoğun ve teslim süresinin gerektirdiği miktarı hesapladım. Bunun üstü artış, altı azaltmadır. Sonra ne olduğunu izledim.",
+  sip_not:"Kazandırdı, fazla adet maliyetinden çok getirdi demek. 3.979 artışın ve 1.340 azaltmanın 562'sinin kaydı tamdı, ölçülebildi. Kazandıran artışların kârının %50,9'u 10 üründen geldi.",
+  gun_h:"Yeni sipariş verilirken tipik üründe 16 günlük stok vardı. Gereken 6 gündü.",
+  gun_not:"Hesaplandı, ölçülen 3.979 artışın ortancası.",
+  ind_h:"İndirim kârdan payını aldı",
+  ind_p:"Kazandıran artışların yanındaki tek güçlü işaret indirimdi. Ama bu ürünlerin satış fiyatını da düşürdü. Aşağıda ölçülen 3.979 artışın toplam sonucu var, yerel para birimiyle.",
+  ind_not:"Hesaplandı. Alt uç, alıcıların yarısının mağazada zaten başka ürün alacağını varsayar; üst uç her satışı ek satış sayar. Satışın yanındaki indirim bir işarettir, satışı onun yarattığını kanıtlamaz.",
+  ned_h:"Stok neden artırıldı",
+  ned_p:"Çıkarım. Veride yazılı neden yok, bu yüzden her siparişin çevresindeki izleri okudum; örneğin düşük alış maliyeti. İzler veriye neyin uyduğunu gösterir, planlamacının aklından geçeni değil. Açmak için bir neden seç.",
+  n1:"Çıkarılan neden", n2:"Artış", n3:"Eldeki stok, gün", n4:"Gereken, gün", n5:"Ölçülen", n6:"Kazandıran",
+  ned_not:"Kazandıran sayısı sipariş öncesi fiyatladır. Günler ortancadır. Değerlendirmem, planlama yıllarımdan gelen kendi yorumumdur; kalıp başına bir gerçek örnekle, sonucunu görmeden verdim. Mağazanın kaydı değildir.",
+  acik_h:"Siparişlerin dayandığı kayıtlarda açık vardı",
+  acik_p:"Sipariş, dayandığı kayıt kadar iyidir. Sistem bu yüzden kayıtları da denetler.",
+  yap_h:"Problemden kanıta",
+  yap_p:"Problemi, kapsamı ve başarı ölçütünü ben belirledim, bütün kararları ben verdim ve sistemi baştan sona kurdum.",
+  ops_h:"Güvenilir kalması için", ops_p:"Sonuçların ve bu sayfanın arkasındaki kontroller.",
+  say_h:"Her sayı kayıtta",
+  say_p:"Her sayının neyi ölçtüğü, türü ve geldiği sonuç dosyası. Gerçek: mağazanın verisinde yazıyor. Hesap: o veriden hesaplandı. Simüle: aynı satışlar bir kuralla yeniden oynatıldı. Varsayım: veride yok, ben seçtim.",
+  suz_a:"Süz", t1:"Sayı", t2:"Neyi ölçüyor", t3:"Tür", t4:"Kaynak dosya",
+  kd_h:"Aynı soru, giyim ve ayakkabıda",
+  kd_p:"Ayrı veriyle ayrı bir demo. Orada AI, planlamacının yazdığı nedeni de denetliyor. İki sonuç hiçbir zaman toplanmaz.",
+  kd_a:"Giyim demosunu aç",
+  alt1:"Veri:", alt2:"Veriyle yaptığım: standart tablolara eşledim, günlük stoğu yeniden kurdum, her siparişin arkasındaki ihtiyacı hesapladım ve sonucu izledim. Bu sayfa yalnız toplu sonuç gösterir.",
+  alt3:"Bir süpermarket, üç ay. Bunlar bu mağazanın sonuçlarıdır, başka mağazalar için oran değildir.",
+  hak:"© 2026 Samet Bakar. Tüm hakları saklıdır."
+};
+const S = {
+ en:{gun:(g,p)=>`Day ${g}: ${p}% still not needed`, dur:"Stop",
+  kar:"Profit change from the cuts",
+  para:["At the price before the order","At the price customers paid","At the price customers paid, if real costs are 10.7% lower"],
+  oran:["Orders above the need","Increases that paid off, at the price before the order","Increases that paid off, at the price customers paid","Usual quantity ordered again: paid off","Cuts that lost the store no money"], of:(a,b)=>`${a} of ${b}`,
+  gunler:["On hand: 16 days","Needed: 6 days"], toplam:"All increases",
+  neden:{ucuz:["Bought at a lower cost than usual","The unit cost was clearly below the usual one, most often next to a discount."],
+   yeni:["New product","The product entered the range in 2019."],
+   indirim:["A discount that began after the order","The stock fits preparation for a discount that had not started yet."],
+   kural:["Pack size, minimum order or a record issue","A rule or a missing record explains the extra, not a decision."],
+   tekrar:["The usual quantity, ordered again","Stock was already there and the same quantity was ordered again. My assessment: an automatic or fixed order."],
+   zayif:["Weak trace only","For example a discount already running, or a whole brand raised on the same day. The link is too weak to call it the reason."],
+   yok:["No trace","486 of these were clearly larger than usual. My assessment: stock reserved so it would not go to other locations."],
+   kisa:["Too little history","Fewer than three earlier orders, so there is no usual quantity to compare with."]},
+  gercek:n=>`At the price customers paid, ${n} paid off.`,
+  acik:[["20.4%","13,166 of 64,276 deliveries came later than the lead time on file, July to October 2019."],
+   ["16.6%","12,820 of 77,096 orders had no lead time on file, July to October 2019."],
+   ["255","due orders were hidden by stock listed as on the way that never came. In total, 1,329 orders looked due and were never placed."],
+   ["14.1–15.5%","of stock value sat in products with no sale in 90 days, checked at the start of each month, July to October 2019."]],
+  adimlar:[["Problem","From my own planning work: the quantity stays in the system, the reason usually goes missing. Nobody can go back and see which increase was worth it."],
+   ["Data","Open data from one real supermarket, 28,757 products, mapped to standard tables. I rebuilt the stock for 7,567,127 product-days."],
+   ["Need","Sales speed, stock on hand and on the way, delivery time, order cycle and pack size give the need behind each order. The rest is the decision I audit."],
+   ["Locked rules","I set the thresholds on January to June and locked them with a file fingerprint. Only then did I open July to September."],
+   ["Outcome","Each increase is followed after delivery: was it needed, and did it earn more than it cost?"],
+   ["False alarms","I tested the checks for false alarms. On shuffled orders, two of them flagged no more than chance would, so I removed them."],
+   ["Value","The cut rule is replayed on real sales against the store's own orders, with a 95% range and a cost test."],
+   ["Planner decides","The system finds the gap and shows the evidence. The decision stays with the planner."]],
+  ops:[["Checked twice","I computed the main figures and the profit gain with two separate programs. Both gave the same result."],
+   ["Never rounded up","Percentages and gains are cut at the last digit shown, so no figure here is larger than its source."],
+   ["Same numbers every time","GitHub Actions compares every figure on this page with the recorded results before a release. If one differs, nothing is published."],
+   ["Nothing to break","The page only shows recorded results. No database, no form, no live AI call."],
+   ["No raw data","No product, brand or source row is published. A scan checks for keys and stray files before every release."]],
+  tur:{hepsi:"All",real:"Real",calculated:"Calculated",simulated:"Simulated",assumed:"Assumed"}, daha:n=>`Show ${n} more`},
+ tr:{gun:(g,p)=>`${g}. gün: %${p.replace(".",",")} hâlâ gerekmedi`, dur:"Durdur",
+  kar:"Kesmenin kâr farkı",
+  para:["Sipariş öncesi fiyatla","Müşterinin ödediği fiyatla","Müşterinin ödediği fiyatla, asıl maliyet %10,7 düşükse"],
+  oran:["İhtiyacın üstündeki sipariş","Kazandıran artış, sipariş öncesi fiyatla","Kazandıran artış, müşterinin ödediği fiyatla","Her zamanki miktarın tekrarı: kazandıran","Mağazaya para kaybettirmeyen azaltma"], of:(a,b)=>`${a} / ${b}`,
+  gunler:["Elde olan: 16 gün","Gereken: 6 gün"], toplam:"Bütün artışlar",
+  neden:{ucuz:["Olağandan ucuza alım","Birim maliyet olağanın belirgin altındaydı, çoğu kez bir indirimin yanında."],
+   yeni:["Yeni ürün","Ürün mağazaya 2019'da girdi."],
+   indirim:["Siparişten sonra başlayan indirim","Stok, henüz başlamamış bir indirime hazırlığa uyuyor."],
+   kural:["Koli, asgari sipariş veya kayıt sorunu","Fazlayı bir karar değil, bir kural ya da eksik kayıt açıklıyor."],
+   tekrar:["Her zamanki miktarın tekrarı","Stok zaten vardı ve aynı miktar yeniden sipariş edildi. Değerlendirmem: otomatik ya da sabit sipariş."],
+   zayif:["Yalnız zayıf iz","Örneğin zaten süren bir indirim ya da aynı gün bütün markanın artırılması. Bağ, neden demek için fazla zayıf."],
+   yok:["İz yok","Bunların 486'sı olağandan belirgin büyüktü. Değerlendirmem: başka satış noktasına gitmesin diye ayrılan stok."],
+   kisa:["Geçmişi kısa","Önceki sipariş üçten az, bu yüzden karşılaştırılacak olağan miktar yok."]},
+  gercek:n=>`Müşterinin ödediği fiyatla kazandıran: ${n}.`,
+  acik:[["%20,4","Süresi kayıtlı 64.276 teslimatın 13.166'sı kayıttaki süreden geç geldi, Temmuz–Ekim 2019."],
+   ["%16,6","77.096 siparişin 12.820'sinde teslim süresi kaydı yoktu, Temmuz–Ekim 2019."],
+   ["255","zamanı gelmiş sipariş, hiç gelmeyen ama yolda görünen mal yüzünden gizli kaldı. Toplamda 1.329 siparişin zamanı gelmiş görünüyordu ama verilmedi."],
+   ["%14,1–15,5","stok değerinin 90 gündür satmayan ürünlerde duran payı, her ay başında bakıldı, Temmuz–Ekim 2019."]],
+  adimlar:[["Problem","Kendi planlama işimden: miktar sistemde kalır, nedeni çoğu zaman kaybolur. Kimse geri dönüp hangi artışın değdiğini göremez."],
+   ["Veri","Gerçek bir süpermarketin açık verisi, 28.757 ürün, standart tablolara eşlendi. 7.567.127 ürün-gün için stoğu yeniden kurdum."],
+   ["İhtiyaç","Satış hızı, eldeki ve yoldaki stok, teslim süresi, sipariş aralığı ve koli, her siparişin arkasındaki ihtiyacı verir. Kalanı, denetlediğim karardır."],
+   ["Kilitli kurallar","Eşikleri Ocak–Haziran'da belirledim ve dosya parmak iziyle kilitledim. Temmuz–Eylül'ü ancak ondan sonra açtım."],
+   ["Sonuç","Her artış teslimden sonra izlenir: gerekli miydi, maliyetinden fazla kazandırdı mı?"],
+   ["Yanlış alarm","Denetimleri yanlış alarm için sınadım. İkisi, karıştırılmış siparişlerde şanstan fazla işaret vermedi, çıkardım."],
+   ["Değer","Kesme kuralı, gerçek satışlar üzerinde mağazanın kendi siparişlerine karşı oynatılır; %95 aralığı ve maliyet sınamasıyla."],
+   ["Kararı planlamacı verir","Sistem açığı bulur ve kanıtını gösterir. Karar planlamacıda kalır."]],
+  ops:[["İki kez hesaplandı","Ana sayıları ve kâr artışını iki ayrı programla hesapladım. İkisi de aynı sonucu verdi."],
+   ["Yukarı yuvarlanmaz","Yüzdeler ve kazançlar gösterilen son basamakta kesilir; buradaki hiçbir sayı kaynağından büyük değildir."],
+   ["Her seferinde aynı sayı","GitHub Actions her yayından önce sayfadaki bütün sayıları kayıtlı sonuçlarla karşılaştırır. Biri tutmazsa hiçbir şey yayınlanmaz."],
+   ["Bozulacak bir şey yok","Sayfa yalnız kayıtlı sonuçları gösterir. Veritabanı, form ve canlı AI çağrısı yok."],
+   ["Ham veri yok","Ürün, marka ve kaynak satır yayınlanmaz. Her yayından önce anahtar ve fazladan dosya taraması yapılır."]],
+  tur:{hepsi:"Hepsi",real:"Gerçek",calculated:"Hesap",simulated:"Simüle",assumed:"Varsayım"}, daha:n=>`${n} sayı daha göster`}
+};
+const $ = s => document.querySelector(s), D = JSON.parse($("#veri").textContent), R = D.rakamlar;
+const EN = {}, ENA = {};
+document.querySelectorAll("[data-i]").forEach(e => EN[e.dataset.i] = e.textContent);
+document.querySelectorAll("[data-ia]").forEach(e => ENA[e.dataset.ia] = e.getAttribute("aria-label"));
+let dil = "en", acik = "", suz = "hepsi", hepsi = false, saat = 0;
+const t = () => S[dil], g = k => R[k].goster[dil], say = n => n.toLocaleString(dil === "en" ? "en-US" : "tr-TR"), et = k => dil === "en" ? EN[k] : TR[k];
+const h = (ad, sinif, ...ic) => { const e = document.createElement(ad); if (sinif) e.className = sinif; e.append(...ic); return e; };
+
+const kutular = [];
+for (let s = 0; s < 20; s++) { const c = h("span", "goz"); for (let k = 4; k >= 0; k--) { const i = h("i"), b = h("span", "kutu", i); kutular[s * 5 + k] = i; c.append(b); } $("#raf").append(c); }
+function raf() {
+  const n = +$("#gun").value, p = D.egri[n - 1];
+  kutular.forEach((b, i) => { const w = Math.max(0, Math.min(1, p - i)); b.style.width = w * 100 + "%"; b.parentNode.classList.toggle("dolu", w === 1); });
+  $("#gun_yazi").textContent = t().gun(n, p.toFixed(1));
+}
+function durdur() { clearInterval(saat); saat = 0; $("#oynat").textContent = et("oynat"); }
+$("#gun").addEventListener("input", () => { if (saat) durdur(); raf(); });
+$("#oynat").addEventListener("click", () => {
+  if (saat) return durdur();
+  $("#gun").value = 1; raf(); $("#oynat").textContent = t().dur;
+  saat = setInterval(() => { $("#gun").value = +$("#gun").value + 1; raf(); if (+$("#gun").value >= 28) durdur(); }, 160);
+});
+
+function aralik(kap, satirlar, enaz, encok) {
+  const yer = x => 100 * (x - enaz) / (encok - enaz);
+  $(kap).replaceChildren(...satirlar.map(([ad, a, u, o]) => {
+    const x = R[a].deger, y = R[u].deger, e = h("div", "eksen"), koy = (sinif, sol, ...ic) => { const s = h("span", sinif, ...ic); s.style.left = sol + "%"; e.append(s); return s; };
+    koy("sifir", yer(0)); koy("bant " + (x > 0 ? "arti" : y < 0 ? "eksi" : ""), yer(x)).style.width = yer(y) - yer(x) + "%";
+    if (o) { koy("nokta", yer(R[o].deger)); koy("deger orta", yer(R[o].deger), g(o)); }
+    else { koy("deger", Math.min(yer(x), 78), `${g(a)} … ${g(u)}`); }
+    const b = h("b", "", ad); if (o) b.append(h("br"), h("span", "not", `${g(a)} … ${g(u)}`));
+    return h("div", "", b, e);
+  }));
+}
+function oranlar() {
+  const s = t(), l = [["artis", "siparis"], ["kazanan", "olculen"], ["kazanan_gercek", "olculen"], ["tekrar_kazanan", "tekrar_olculen"], ["azaltma_iyi", "azaltma_olculen"]];
+  $("#oran").replaceChildren(...l.map(([a, b], i) => { const d = h("i"); d.style.width = 100 * R[a].deger / R[b].deger + "%"; const z = h("span", i === 4 ? "iz iyi-iz" : "iz", d); z.setAttribute("aria-hidden", "true");
+    return h("div", "", h("b", "", s.oran[i]), z, h("span", "p", s.of(g(a), g(b)))); }));
+  $("#gunler").replaceChildren(...["stok_gun", "gerek_gun"].map((k, i) => { const d = h("div", i ? "g" : "", h("p", "", s.gunler[i])); for (let n = 0; n < R[k].deger; n++) d.append(h("i")); return d; }));
+}
+function nedenler() {
+  const s = t(), satir = [], hucre = (x, ad) => { const c = h("td", "s", x); if (ad) c.dataset.ad = et(ad); return c; };
+  for (const n of D.nedenler) {
+    const ac = h("button", "ac", s.neden[n.id][0]); ac.type = "button"; ac.setAttribute("aria-expanded", acik === n.id);
+    const tr = h("tr", "kayit", h("td", "", ac), hucre(say(n.artis), "n2"), hucre(say(n.stok_gun), "n3"), hucre(say(n.gerek_gun), "n4"), hucre(say(n.olculen), "n5"), hucre(say(n.kazanan), "n6"));
+    tr.dataset.n = n.id;
+    tr.addEventListener("click", () => { acik = acik === n.id ? "" : n.id; nedenler(); $(`tr[data-n=${n.id}] .ac`).focus({preventScroll:true}); });
+    satir.push(tr);
+    if (acik === n.id) { const td = h("td", "", h("ul", "", h("li", "", s.neden[n.id][1]), h("li", "", s.gercek(say(n.kazanan_gercek))))); td.colSpan = 6; satir.push(h("tr", "ayrinti", td)); }
+  }
+  $("#nedenler").replaceChildren(...satir);
+  const top = k => say(D.nedenler.reduce((x, n) => x + n[k], 0));
+  $("#toplam").replaceChildren(h("tr", "", h("td", "", s.toplam), hucre(top("artis"), "n2"), hucre(""), hucre(""), hucre(top("olculen"), "n5"), hucre(top("kazanan"), "n6")));
+}
+function sayilar() {
+  const s = t(), l = Object.values(R), uy = k => l.filter(x => k === "hepsi" || x.tur === k), liste = uy(suz), ilk = hepsi ? liste : liste.slice(0, 8);
+  $("#suz").replaceChildren(...Object.entries(s.tur).map(([k, ad]) => { const b = h("button", "", `${ad} (${uy(k).length})`); b.type = "button"; b.setAttribute("aria-pressed", k === suz);
+    b.addEventListener("click", () => { suz = k; hepsi = false; sayilar(); }); return b; }));
+  $("#tablo").replaceChildren(...ilk.map(x => h("tr", "", h("td", "", x.goster[dil]), h("td", "", x.olcu[dil]), h("td", "", s.tur[x.tur]), h("td", "", x.dosya))));
+  const d = $("#daha"), kalan = liste.length - ilk.length; d.hidden = !kalan; d.textContent = s.daha(kalan);
+}
+$("#daha").addEventListener("click", () => { hepsi = true; sayilar(); });
+function ciz() {
+  const s = t(), sat = ([b, m]) => h("tr", "", h("td", "", b), h("td", "", m));
+  document.documentElement.lang = dil;
+  document.querySelectorAll("[data-i]").forEach(e => e.textContent = et(e.dataset.i));
+  document.querySelectorAll("[data-ia]").forEach(e => e.setAttribute("aria-label", dil === "en" ? ENA[e.dataset.ia] : TR[e.dataset.ia]));
+  document.querySelectorAll("[data-dil]").forEach(b => b.setAttribute("aria-pressed", b.dataset.dil === dil));
+  if (saat) durdur();
+  raf(); oranlar(); nedenler(); sayilar();
+  aralik("#kar", [[s.kar, "kar_alt", "kar_ust", "kar"]], -400, 4000);
+  aralik("#para", [[s.para[0], "para_once_alt", "para_once_ust"], [s.para[1], "para_gercek_alt", "para_gercek_ust"], [s.para[2], "para_maliyet_alt", "para_maliyet_ust"]], -27000, 27000);
+  $("#aciklar").replaceChildren(...s.acik.map(sat)); $("#ops").replaceChildren(...s.ops.map(sat));
+  $("#adimlar").replaceChildren(...s.adimlar.map(([b, m]) => h("li", "", h("div", "", h("h3", "", b), h("p", "", m)))));
+}
+document.querySelectorAll("[data-dil]").forEach(b => b.addEventListener("click", () => { dil = b.dataset.dil;
+  history.replaceState(null, "", (dil === "tr" ? "?lang=tr" : location.pathname) + location.hash); ciz(); }));
+if (new URLSearchParams(location.search).get("lang") === "tr") dil = "tr";
+ciz();
+})();
+</script>
+</body>
+</html>
