@@ -4,7 +4,7 @@
 
 **[Open the live demo](https://samettbakar.github.io/decision-audit-system-fmcg/)** (English and Turkish)
 
-[![Was the extra stock needed?](demo/onizleme.png)](https://samettbakar.github.io/decision-audit-system-fmcg/)
+[![39,469 real grocery orders are checked twice. Was the extra stock needed? 67.1% of the extra units were still not needed 28 days later. What if it was cut? In a 3-month simulation, 3.4% less stock with profit intact, between −0.1% and +0.2%. The planner makes the final call.](assets/decision-audit-fmcg.svg)](https://samettbakar.github.io/decision-audit-system-fmcg/)
 
 ## Results
 One supermarket, July to September 2019.
