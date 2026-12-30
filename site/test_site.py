@@ -1,8 +1,8 @@
-"""FMCG demosu için test ve sürüm kapısı. Bir kontrol kalırsa çıkış kodu 1. Yalnız Python standart kütüphanesi.
+"""FMCG sistemi için test ve sürüm kapısı. Bir kontrol kalırsa çıkış kodu 1. Yalnız Python standart kütüphanesi.
 
-  python3 test_demo.py                  klasörü sınar; bu Mac'te sonuç dosyalarından yeniden hesaplayıp karşılaştırır
-  python3 test_demo.py --yayin <klasör> yayımlanacak dosyaları ayrı klasöre koyar ve sınar (GitHub Actions bunu çalıştırır)
-  python3 test_demo.py --canli <link>   yayındaki sayfayı dışarıdan sınar
+  python3 test_site.py                  klasörü sınar; bu Mac'te sonuç dosyalarından yeniden hesaplayıp karşılaştırır
+  python3 test_site.py --yayin <klasör> yayımlanacak dosyaları ayrı klasöre koyar ve sınar (GitHub Actions bunu çalıştırır)
+  python3 test_site.py --canli <link>   yayındaki sayfayı dışarıdan sınar
 """
 
 import base64
@@ -18,10 +18,10 @@ sys.dont_write_bytecode = True
 HERE = Path(__file__).resolve().parent
 SONUC, STANDART = HERE.parent / "veri" / "sonuc", HERE.parent / "veri" / "standart"  # yalnız bu Mac'te var
 ADRES = "https://samettbakar.github.io/decision-audit-system-fmcg"
-YAYIN = ["index.html", "demo.json", "onizleme.png", "ikon.svg", "font/archivo-latin.woff2", "font/archivo-latin-ext.woff2", "font/OFL.txt"]
+YAYIN = ["index.html", "data.json", "onizleme.png", "ikon.svg", "font/archivo-latin.woff2", "font/archivo-latin-ext.woff2", "font/OFL.txt"]
 ANAHTAR = re.compile(rb"AIza[0-9A-Za-z_-]{30,}|nvapi-[0-9A-Za-z_-]{20,}|sk-[0-9A-Za-z_-]{20,}|AKIA[0-9A-Z]{16}|gh[pousr]_[0-9A-Za-z]{30,}|"
                      rb"-----BEGIN [A-Z ]*PRIVATE KEY|(?:API_KEY|SECRET|TOKEN)\s*=\s*['\"]?\w{12,}")
-# Sonuç olmayan sayılar: tarih, künye, deneyim, yöntem ölçüsü, 100 kutuluk raf. Bunların dışındaki her sayı demo.json'da bulunmak zorunda.
+# Sonuç olmayan sayılar: tarih, künye, deneyim, yöntem ölçüsü, 100 kutuluk raf. Bunların dışındaki her sayı data.json'da bulunmak zorunda.
 SERBEST = {"100", "2019", "2020", "2026", "10", "35", "28", "1", "95", "90", "67", "8", "617", "626"}
 SAYI = re.compile(r"\d+(?:[.,]\d+)*")
 sonuclar = []
@@ -98,7 +98,7 @@ def sayilar(html, veri):
     kontrol("28 günlük raf: 28 değer, hiç artmıyor, sonu %67,1", len(e) == 28 and all(a >= b for a, b in zip(e, e[1:])) and e[-1] == 67.1 and all(a <= b for a, b in zip(e, veri["egri_ham"])))
     kontrol("her sayının ölçüsü, türü ve dosyası yazılı", all(x["olcu"]["en"] and x["olcu"]["tr"] and x["dosya"] and x["tur"] in ("real", "calculated", "simulated", "assumed") for x in r.values()))
     gomulu = json.loads(re.search(r'id="veri">(.*?)</script>', html, re.S).group(1))
-    kontrol("sayfanın içindeki veri demo.json ile birebir aynı", gomulu == veri)
+    kontrol("sayfanın içindeki veri data.json ile birebir aynı", gomulu == veri)
     yasak = [y for y in ("184", "7,275", "55 of 56", "310") if re.search(rf"(?<![\d.,]){re.escape(y)}(?![\d.,]*\d)", " ".join(metinler(html).values()))]
     kontrol("perakende sonucu karışmamış", not yasak, yasak or "")
 
@@ -114,7 +114,7 @@ def kaynak(veri):
     except ImportError as e:
         return kontrol("yeniden hesap yapılabildi", False, f"eksik paket: {e.name}")
     fark = [k for k in veri["rakamlar"] if veri["rakamlar"][k] != yeni["rakamlar"].get(k)]
-    kontrol("demo.json sonuç dosyalarıyla birebir aynı", yeni == veri, fark or f"{len(yeni['rakamlar'])} sayı, {len(yeni['nedenler'])} neden, 28 gün")
+    kontrol("data.json sonuç dosyalarıyla birebir aynı", yeni == veri, fark or f"{len(yeni['rakamlar'])} sayı, {len(yeni['nedenler'])} neden, 28 gün")
 
 
 def salt_okunur(html):
@@ -132,7 +132,7 @@ def icerik(dosyalar):
     b = [ad for ad, x in dosyalar.items() if ANAHTAR.search(x)]
     kontrol("anahtar yok", not b, b or f"{len(dosyalar)} dosya tarandı")
     kontrol("yalnız izin verilen dosyalar", set(dosyalar) == set(YAYIN), sorted(set(dosyalar) ^ set(YAYIN)) or "")
-    metin = (dosyalar["index.html"] + dosyalar["demo.json"]).decode()
+    metin = (dosyalar["index.html"] + dosyalar["data.json"]).decode()
     kontrol("e-posta, telefon, bilgisayar yolu yok", not re.search(r"[\w.+-]+@[\w-]+\.\w{2,}|/Users/|/home/|\+90[ \d]{9,}", metin))
     w = int.from_bytes(dosyalar["onizleme.png"][16:20], "big"), int.from_bytes(dosyalar["onizleme.png"][20:24], "big")
     kontrol("önizleme görseli 1200 × 630", w == (1200, 630), w)
@@ -161,14 +161,14 @@ def canli(link):
         except urllib.error.HTTPError as e:
             return e.code, b""
     dosyalar = {ad: ac("/" + ad)[1] for ad in YAYIN}
-    html, veri = ac("/")[1].decode(), json.loads(dosyalar["demo.json"])
+    html, veri = ac("/")[1].decode(), json.loads(dosyalar["data.json"])
     sayilar(html, veri)
     salt_okunur(html)
     icerik(dosyalar)
     print("5. Canlı sayfa")
     ayni = [ad for ad in YAYIN if dosyalar[ad] != (HERE / ad).read_bytes()]
     kontrol("yayındaki dosyalar bu klasördekiyle birebir aynı", not ayni, ayni or f"{len(YAYIN)} dosya")
-    yazma = {m: ac("/demo.json", m)[0] for m in ("POST", "PUT", "DELETE")}
+    yazma = {m: ac("/data.json", m)[0] for m in ("POST", "PUT", "DELETE")}
     kontrol("yazma denemeleri reddedildi", all(400 <= k < 500 for k in yazma.values()), yazma)
 
 
@@ -176,7 +176,7 @@ def main():
     if len(sys.argv) == 3 and sys.argv[1] == "--canli":
         canli(sys.argv[2])
     else:
-        html, veri = (HERE / "index.html").read_text(encoding="utf-8"), json.loads((HERE / "demo.json").read_text(encoding="utf-8"))
+        html, veri = (HERE / "index.html").read_text(encoding="utf-8"), json.loads((HERE / "data.json").read_text(encoding="utf-8"))
         sayilar(html, veri)
         kaynak(veri)
         salt_okunur(html)

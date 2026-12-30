@@ -1,21 +1,21 @@
-# Release gate for the grocery demo.
+# Release gate for the grocery system.
 # Nothing is published unless every check passes: each figure on the page is compared with the recorded results,
 # the page is checked to be read-only, and the files are scanned for keys. The live page is checked again after release.
-name: Release demo
+name: Release
 
 on:
   push:
     branches: [main]
-    paths: ["demo/**", ".github/workflows/release-demo.yml"]
+    paths: ["site/**", ".github/workflows/release.yml"]
   pull_request:
-    paths: ["demo/**", ".github/workflows/release-demo.yml"]
+    paths: ["site/**", ".github/workflows/release.yml"]
   workflow_dispatch:
 
 permissions:
   contents: read
 
 concurrency:
-  group: release-demo-${{ github.ref }}
+  group: release-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
@@ -28,7 +28,7 @@ jobs:
         with:
           persist-credentials: false
       - name: Compare figures, check read-only, scan for keys
-        run: python3 demo/test_demo.py --yayin _site
+        run: python3 site/test_site.py --yayin _site
       - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
         if: github.event_name != 'pull_request'
         with:
@@ -64,4 +64,4 @@ jobs:
       - name: Compare the live page with the recorded results
         env:
           LIVE_URL: ${{ needs.publish.outputs.url }}
-        run: python3 demo/test_demo.py --canli "$LIVE_URL"
+        run: python3 site/test_site.py --canli "$LIVE_URL"
